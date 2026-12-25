@@ -68,7 +68,7 @@ export function downloadSubmissionsJson(submissions: readonly CommunitySubmissio
 
   const link = document.createElement('a');
   link.href = url;
-  link.download = `ccecca-viva-recuerdos-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = `ccecca-recuerdos-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
