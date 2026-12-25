@@ -10,7 +10,7 @@ import type {
 } from '../types/domain';
 
 const esTranslations = {
-  brandName: 'Ccecca Viva',
+  brandName: 'Ccecca',
   brandSubtitle: 'Valle del Sondondo · Lucanas · Ayacucho, Perú',
   navTerritory: 'Lugares emblemáticos',
   navQuechua: 'Quechua',
@@ -60,7 +60,7 @@ const esTranslations = {
 
   calendarTitle: 'Calendario de fiestas y faenas',
   calendarSubtitle:
-    'El ritmo del año en Ccecca: Bajada de Reyes, Carnavales con Yunza y Pipolo, cosecha, Fiesta del Agua con Danzantes de Tijeras y Fiesta de Negritos.',
+    'Las fechas que marcan el año en Ccecca: Bajada de Reyes (6 de enero), Carnavales con Yunza y Pipolo, San Pedro y San Pablo (29 de junio), Fiesta del Agua y San Isidro Labrador (3 de septiembre).',
 
   contributeTitle: 'Comparte una memoria de Ccecca',
   contributeSubtitle:
@@ -168,7 +168,7 @@ const quTranslations: Record<TranslationKey, string> = {
 
   calendarTitle: 'Wata raymikuna, minkakunapas',
   calendarSubtitle:
-    'Ccecca llaqtapa wata puririynin: Bajada de Reyes, Pukllay Yunzawan Pipolowan, Aymuray, Yarqa Aspiy Danzaqwan, hinallataq Negritos raymi.',
+    'Ccecca llaqtapa hatun p’unchawninkuna: Bajada de Reyes (6 Kamay Killa), Pukllay Yunzawan Pipolowan, San Pedro y San Pablo (29 Inti Raymi), Yarqa Aspiy, hinallataq San Isidro Labrador (3 Quya Raymi).',
 
   contributeTitle: 'Ccecca llaqtamanta yuyayniykita willariy',
   contributeSubtitle:

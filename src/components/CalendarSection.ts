@@ -48,6 +48,12 @@ export function createCalendarSection(store: Store<AppState>): Component<AppStat
     const timeline = filteredEvents.map((event) => {
       const monthNum = String(event.month).padStart(2, '0');
       const monthName = pickText(MONTH_LABELS[event.month], locale);
+      const exactDateLabel =
+        event.day !== undefined
+          ? locale === 'es'
+            ? `${event.day} de ${monthName.toLowerCase()}`
+            : `${event.day} · ${monthName}`
+          : null;
 
       return el('article', { className: 'timeline-item' }, [
         el('div', { className: 'timeline-item__marker' }, [
@@ -56,6 +62,9 @@ export function createCalendarSection(store: Store<AppState>): Component<AppStat
         ]),
         el('div', { className: 'timeline-item__card' }, [
           el('div', { className: 'card__meta-row' }, [
+            exactDateLabel
+              ? el('span', { className: 'badge badge--cat-fiestas', text: exactDateLabel })
+              : null,
             el('span', {
               className: 'badge badge--water',
               text: pickText(EVENT_KIND_LABELS[event.kind], locale),

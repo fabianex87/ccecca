@@ -105,14 +105,42 @@ export const STORIES: readonly Story[] = [
     id: 'costumbre-bajada-reyes',
     category: 'fiestas',
     title: {
-      es: 'Bajada de Reyes',
-      qu: 'Bajada de Reyes Raymi',
+      es: 'Fiesta Patronal: Bajada de Reyes (6 de enero)',
+      qu: 'Hatun Raymi: Bajada de Reyes (6 Kamay Killa)',
     },
-    narrator: 'Familias y comunidad de Ccecca',
-    period: 'Enero',
+    narrator: 'En homenaje a la Virgen "Mamacha Concebida"',
+    period: '6 de enero',
     body: {
-      es: 'Cada inicio de enero el pueblo se reúne para la Bajada de Reyes, despidiendo la Navidad andina con cantos, adoraciones, compartires familiares y el encuentro de vecinos y visitantes en la plaza.',
-      qu: 'Sapa Kamay Killam llapa ayllukuna Hatun Pampapi huñunakunku takikunawan, mikuy aypunakuywan, llaqtamasikunawan kusikuspa raymichakunku.',
+      es: 'Fiesta patronal central de Ccecca en homenaje a la Virgen "Mamacha Concebida". Reúne a los ayllec mayores, arpa y violín de Ccecca, guiadoras, caporales, Negritos y Pastores y Hualyas, celebrada tanto en el pueblo como por los paisanos residentes en Lima.',
+      qu: 'Ccecca llaqtanchikpa hatun rayminmi "Mamacha Concebida" yupaychaypi. Kaypim huñunakunku ayllec mayorkuna, Cceccamanta arpa violin waqachiqkuna, guiadorakuna, caporalkuna, Negritos, Wayliyakunapas, llaqtapi hinallataq Limapi tiyaq llaqtamasikunawanpas.',
+    },
+  },
+  {
+    id: 'costumbre-san-pedro-san-pablo',
+    category: 'fiestas',
+    title: {
+      es: 'Fiesta de San Pedro y San Pablo (29 de junio)',
+      qu: 'San Pedro, San Pablo Raymi (29 Inti Raymi)',
+    },
+    narrator: 'Comunidad de Ccecca',
+    period: '29 de junio',
+    body: {
+      es: 'Celebración tradicional del 29 de junio en Ccecca, momento de fe, música andina, reencuentro comunitario y agradecimiento tras el tiempo de cosecha en el valle.',
+      qu: '29 Inti Raymi killapi Ccecca llaqtapa hatun rayminmi: iñiywan, takikunawan, ayllu huñunakuywan aymuray qipata kusikuspa raymichakunku.',
+    },
+  },
+  {
+    id: 'costumbre-san-isidro',
+    category: 'fiestas',
+    title: {
+      es: 'Fiesta de San Isidro Labrador (3 de septiembre)',
+      qu: 'San Isidro Labrador Raymi (3 Quya Raymi)',
+    },
+    narrator: 'Tradición agrícola de Ccecca',
+    period: '3 de septiembre',
+    body: {
+      es: 'Cada 3 de septiembre el pueblo honra a San Isidro Labrador, patrono de los agricultores y las chacras, pidiendo bendición para las próximas siembras, las lluvias y las buenas cosechas.',
+      qu: 'Sapa 3 Quya Raymi killam Ccecca llaqtaqa San Isidro Labradorta yupaychan, chakrakunapa waqaychaqninta, allin tarpuy, para, sumaq ruruy kananpaq mañakuspa.',
     },
   },
   {
@@ -362,15 +390,16 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
   {
     id: 'evt-bajada-reyes',
     month: 1,
+    day: 6,
     kind: 'fiesta',
     name: {
-      es: 'Bajada de Reyes, Negritos y Pastores y Hualyas',
-      qu: 'Bajada de Reyes, Negritos, Wayliyakunapas',
+      es: 'Fiesta Patronal: Bajada de Reyes de Ccecca',
+      qu: 'Hatun Raymi: Cceccapa Bajada de Reyesnin',
     },
-    quechuaName: 'Wayliya',
+    quechuaName: 'Mamacha Concebida · Wayliya',
     description: {
-      es: 'El año comienza en Ccecca con la Bajada de Reyes, comparsas de Negritos, cantos de Pastores y Hualyas y el encuentro de las familias en la plaza.',
-      qu: 'Musuq wataqa qallarin Bajada de Reyeswan, Negritos tusuywan, Pastores y Hualyas takiwan llapa ayllukuna Hatun Pampapi huñunakuspa.',
+      es: 'Celebración del 6 de enero en homenaje a la Virgen "Mamacha Concebida", con arpa y violín de Ccecca, guiadoras, caporales, Negritos y Pastores y Hualyas en el pueblo y con los paisanos.',
+      qu: '6 Kamay Killapi "Mamacha Concebida" hatun rayminmi: Cceccamanta arpa violinwan, guiadorakunawan, caporalkunawan, Negritoswan, Pastores y Hualyaswan Hatun Pampapi.',
     },
   },
   {
@@ -402,6 +431,21 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     },
   },
   {
+    id: 'evt-san-pedro-san-pablo',
+    month: 6,
+    day: 29,
+    kind: 'fiesta',
+    name: {
+      es: 'Fiesta de San Pedro y San Pablo',
+      qu: 'San Pedro, San Pablo Raymi',
+    },
+    quechuaName: 'Inti Raymi Killa',
+    description: {
+      es: 'Festividad tradicional del 29 de junio que reúne a las familias del pueblo entre misa, música andina y celebración comunitaria.',
+      qu: '29 Inti Raymi killapi llaqta raymim: ayllukuna huñunakuspa takiwan, tusuywan, kusikuywan raymichakunku.',
+    },
+  },
+  {
     id: 'evt-fiesta-agua',
     month: 8,
     kind: 'faena',
@@ -413,6 +457,21 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     description: {
       es: 'Faena comunitaria para limpiar las acequias y agradecer al agua, acompañada de arpa, violín y el arte de los Danzantes de Tijeras.',
       qu: 'Yarqakunata pichaspa yakuta yupaychanku minka llamkaypi, arpa violinwan, Danzaqkunapa hatun tusuyninwan.',
+    },
+  },
+  {
+    id: 'evt-san-isidro',
+    month: 9,
+    day: 3,
+    kind: 'fiesta',
+    name: {
+      es: 'Fiesta de San Isidro Labrador',
+      qu: 'San Isidro Labrador Raymi',
+    },
+    quechuaName: 'Chakra Waqaychaq',
+    description: {
+      es: 'El 3 de septiembre Ccecca celebra a San Isidro Labrador, patrono de las chacras y los agricultores, bendiciendo la tierra antes de la siembra.',
+      qu: '3 Quya Raymi killapi chakrakunapa waqaychaqnin San Isidro Labradorta yupaychanku, tarpuy ñawpaqta allpata samichaspa.',
     },
   },
   {
@@ -439,8 +498,8 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     },
     quechuaName: 'Qhapaq Raymi',
     description: {
-      es: 'Noches de música, zapateo, trajes tradicionales y villancicos andinos que abren el ciclo festivo hasta enero.',
-      qu: 'Tuta takiwan, kallpasapa tusuywan, sumaq pachawan raymikuna qallarin Kamay Killakama.',
+      es: 'Noches de música, zapateo, trajes tradicionales y villancicos andinos que abren el ciclo festivo hasta la Bajada de Reyes.',
+      qu: 'Tuta takiwan, kallpasapa tusuywan, sumaq pachawan raymikuna qallarin Bajada de Reyeskama.',
     },
   },
 ];

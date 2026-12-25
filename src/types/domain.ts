@@ -60,6 +60,7 @@ export type EventKind = 'fiesta' | 'faena' | 'cosecha' | 'siembra';
 export interface CalendarEvent {
   readonly id: string;
   readonly month: MonthNumber;
+  readonly day?: number;
   readonly kind: EventKind;
   readonly name: LocalizedText;
   readonly quechuaName?: string;
