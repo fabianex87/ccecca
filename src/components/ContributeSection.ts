@@ -10,7 +10,13 @@ import {
 } from '../utils/validation';
 import type { Component } from './Header';
 
-const CATEGORIES: readonly StoryCategory[] = ['agua', 'costumbres', 'gastronomia', 'fiestas'];
+const CATEGORIES: readonly StoryCategory[] = [
+  'fiestas',
+  'danzas',
+  'costumbres',
+  'agua',
+  'gastronomia',
+];
 
 export function createContributeSection(store: Store<AppState>): Component<AppState> {
   const section = el('section', { className: 'section section--soft', id: 'aportar' });
@@ -202,7 +208,7 @@ export function createContributeSection(store: Store<AppState>): Component<AppSt
     const { locale, communitySubmissions } = state;
 
     if (localeChanged) {
-      eyebrowEl.textContent = `06 · ${t(locale, 'navContribute')}`;
+      eyebrowEl.textContent = `05 · ${t(locale, 'navContribute')}`;
       titleEl.textContent = t(locale, 'contributeTitle');
       subtitleEl.textContent = t(locale, 'contributeSubtitle');
       visualHeading.textContent = t(locale, 'contributeCardTitle');

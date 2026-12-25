@@ -12,7 +12,7 @@ export type Locale = 'es' | 'it';
 /** Testo tradotto obbligatoriamente sia in spagnolo sia in italiano. */
 export type LocalizedText = Readonly<Record<Locale, string>>;
 
-export type StoryCategory = 'costumbres' | 'agua' | 'gastronomia' | 'fiestas';
+export type StoryCategory = 'fiestas' | 'danzas' | 'costumbres' | 'agua' | 'gastronomia';
 
 export interface QuechuaQuote {
   readonly text: string;
@@ -37,14 +37,6 @@ export interface Story {
   readonly body: LocalizedText;
 }
 
-export interface GalleryPhoto {
-  readonly id: string;
-  readonly imageUrl: string;
-  readonly title: LocalizedText;
-  readonly location: string;
-  readonly caption: LocalizedText;
-}
-
 export type PlaceCategory = 'catarata' | 'plaza' | 'patrimonio' | 'mirador';
 export type SeasonWindow = 'seco' | 'lluvias' | 'todo-el-anio';
 export type CautionLevel = 'bajo' | 'medio' | 'alto';
@@ -52,9 +44,10 @@ export type CautionLevel = 'bajo' | 'medio' | 'alto';
 export interface Place {
   readonly id: string;
   readonly category: PlaceCategory;
-  readonly name: string;
+  readonly name: LocalizedText;
+  readonly location: string;
   readonly quechuaName?: string;
-  readonly imageUrl?: string;
+  readonly imageUrl: string;
   readonly bestSeason: SeasonWindow;
   readonly caution: CautionLevel;
   readonly description: LocalizedText;
@@ -85,12 +78,30 @@ export interface CommunitySubmission {
   readonly createdAtIso: string;
 }
 
+export interface PaletteColors {
+  readonly background: string;
+  readonly surface: string;
+  readonly text: string;
+  readonly primary: string;
+  readonly secondary: string;
+}
+
+export interface ThemePreset {
+  readonly id: string;
+  readonly name: LocalizedText;
+  readonly colors: PaletteColors;
+}
+
 /** Stato globale dell'applicazione gestito dal nostro store tipizzato. */
 export interface AppState {
   readonly locale: Locale;
+  readonly palette: PaletteColors;
+  readonly activePresetId: string;
+  readonly isThemePanelOpen: boolean;
   readonly activeGalleryIndex: number;
   readonly isGalleryAutoPlaying: boolean;
   readonly selectedStoryCategory: StoryCategory | 'all';
+  readonly selectedStoryId: string;
   readonly storySearchQuery: string;
   readonly selectedQuechuaId: string;
   readonly selectedEventKind: EventKind | 'all';

@@ -72,7 +72,7 @@ export function createCalendarSection(store: Store<AppState>): Component<AppStat
 
     const container = el('div', { className: 'container' }, [
       el('div', { className: 'section-head' }, [
-        el('span', { className: 'section-eyebrow', text: `05 · ${t(locale, 'navCalendar')}` }),
+        el('span', { className: 'section-eyebrow', text: `04 · ${t(locale, 'navCalendar')}` }),
         el('h2', { className: 'section__title', text: t(locale, 'calendarTitle') }),
         el('p', { className: 'section__subtitle', text: t(locale, 'calendarSubtitle') }),
       ]),

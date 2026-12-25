@@ -70,7 +70,7 @@ export function createQuechuaGlossary(store: Store<AppState>): Component<AppStat
 
     const container = el('div', { className: 'container' }, [
       el('div', { className: 'section-head section-head--dark' }, [
-        el('span', { className: 'section-eyebrow section-eyebrow--glow', text: '03 · Quechua Chanka' }),
+        el('span', { className: 'section-eyebrow section-eyebrow--glow', text: '02 · Quechua Chanka' }),
         el('h2', { className: 'section__title', text: t(locale, 'quechuaTitle') }),
         el('p', { className: 'section__subtitle', text: t(locale, 'quechuaSubtitle') }),
       ]),

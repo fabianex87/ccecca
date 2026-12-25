@@ -1,7 +1,9 @@
-import type { AppState, CommunitySubmission, Locale, StoryCategory } from '../types/domain';
+import type { AppState, CommunitySubmission, Locale, PaletteColors, StoryCategory } from '../types/domain';
+import { DEFAULT_PRESET, isPaletteColors } from '../utils/theme';
 
 const SUBMISSIONS_STORAGE_KEY = 'ccecca_viva_submissions_v1';
 const LOCALE_STORAGE_KEY = 'ccecca_viva_locale_v1';
+const THEME_STORAGE_KEY = 'ccecca_viva_theme_v1';
 
 /**
  * Type Guard personalizzato:
@@ -11,10 +13,11 @@ const LOCALE_STORAGE_KEY = 'ccecca_viva_locale_v1';
  */
 function isStoryCategory(value: unknown): value is StoryCategory {
   return (
+    value === 'fiestas' ||
+    value === 'danzas' ||
     value === 'costumbres' ||
     value === 'agua' ||
-    value === 'gastronomia' ||
-    value === 'fiestas'
+    value === 'gastronomia'
   );
 }
 
@@ -98,22 +101,57 @@ export class Store<S> {
   }
 }
 
+function loadSavedTheme(): { palette: PaletteColors; activePresetId: string } {
+  try {
+    const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (!raw) {
+      return { palette: DEFAULT_PRESET.colors, activePresetId: DEFAULT_PRESET.id };
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed === 'object' && parsed !== null) {
+      const obj = parsed as Record<string, unknown>;
+      if (isPaletteColors(obj['palette']) && typeof obj['activePresetId'] === 'string') {
+        return {
+          palette: obj['palette'],
+          activePresetId: obj['activePresetId'],
+        };
+      }
+    }
+  } catch {
+    // Fallback al preset predefinito
+  }
+  return { palette: DEFAULT_PRESET.colors, activePresetId: DEFAULT_PRESET.id };
+}
+
 export function createAppStore(): Store<AppState> {
+  const savedTheme = loadSavedTheme();
+
   const store = new Store<AppState>({
     locale: loadSavedLocale(),
+    palette: savedTheme.palette,
+    activePresetId: savedTheme.activePresetId,
+    isThemePanelOpen: false,
     activeGalleryIndex: 0,
     isGalleryAutoPlaying: true,
     selectedStoryCategory: 'all',
+    selectedStoryId: 'costumbre-negritos',
     storySearchQuery: '',
     selectedQuechuaId: 'yaku',
     selectedEventKind: 'all',
     communitySubmissions: loadSavedSubmissions(),
   });
 
-  // Persistenza automatica di lingua e memorie locali
+  // Persistenza automatica di lingua, palette e memorie locali
   store.subscribe((state) => {
     try {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, state.locale);
+      window.localStorage.setItem(
+        THEME_STORAGE_KEY,
+        JSON.stringify({
+          palette: state.palette,
+          activePresetId: state.activePresetId,
+        })
+      );
       window.localStorage.setItem(
         SUBMISSIONS_STORAGE_KEY,
         JSON.stringify(state.communitySubmissions)

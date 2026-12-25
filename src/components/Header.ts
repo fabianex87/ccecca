@@ -14,7 +14,6 @@ interface NavItem {
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { href: '#galeria', labelKey: 'navGallery' },
   { href: '#territorio', labelKey: 'navTerritory' },
   { href: '#quechua', labelKey: 'navQuechua' },
   { href: '#memoria', labelKey: 'navStories' },
@@ -25,17 +24,23 @@ const NAV_ITEMS: readonly NavItem[] = [
 export function createHeader(store: Store<AppState>): Component<AppState> {
   const header = el('header', { className: 'site-header' });
   let lastLocale: Locale | null = null;
+  let lastThemeOpen: boolean | null = null;
 
   const setLocale = (locale: Locale): void => {
     store.setState((prev) => ({ ...prev, locale }));
   };
 
+  const toggleThemePanel = (): void => {
+    store.setState((prev) => ({ ...prev, isThemePanelOpen: !prev.isThemePanelOpen }));
+  };
+
   function update(state: AppState): void {
-    if (state.locale === lastLocale) {
+    if (state.locale === lastLocale && state.isThemePanelOpen === lastThemeOpen) {
       return;
     }
     lastLocale = state.locale;
-    const { locale } = state;
+    lastThemeOpen = state.isThemePanelOpen;
+    const { locale, isThemePanelOpen } = state;
 
     const brand = el('a', { className: 'brand', attrs: { href: '#top' } }, [
       el('span', { className: 'brand__mark', attrs: { 'aria-hidden': 'true' }, text: 'C' }),
@@ -57,6 +62,25 @@ export function createHeader(store: Store<AppState>): Component<AppState> {
       )
     );
 
+    const themeBtn = el(
+      'button',
+      {
+        className: `theme-trigger ${isThemePanelOpen ? 'is-active' : ''}`,
+        attrs: {
+          type: 'button',
+          'aria-expanded': String(isThemePanelOpen),
+        },
+      },
+      [
+        el('span', { className: 'theme-trigger__dots', attrs: { 'aria-hidden': 'true' } }, [
+          el('span', { className: 'theme-trigger__dot theme-trigger__dot--primary' }),
+          el('span', { className: 'theme-trigger__dot theme-trigger__dot--secondary' }),
+        ]),
+        el('span', { text: t(locale, 'themeButton') }),
+      ]
+    );
+    themeBtn.addEventListener('click', toggleThemePanel);
+
     const esButton = el('button', {
       className: `lang-switch__btn ${locale === 'es' ? 'is-active' : ''}`,
       attrs: { type: 'button', 'aria-pressed': String(locale === 'es') },
@@ -76,10 +100,12 @@ export function createHeader(store: Store<AppState>): Component<AppState> {
       itButton,
     ]);
 
+    const tools = el('div', { className: 'header-tools' }, [themeBtn, langSwitch]);
+
     const inner = el('div', { className: 'container site-header__inner' }, [
       brand,
       nav,
-      langSwitch,
+      tools,
     ]);
 
     mountChildren(header, [inner]);

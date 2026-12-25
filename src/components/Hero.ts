@@ -1,31 +1,31 @@
-import { GALLERY_PHOTOS, PLACES, QUECHUA_TERMS, STORIES } from '../data/cceccaData';
-import { t } from '../i18n/translations';
+import { t, type TranslationKey } from '../i18n/translations';
 import type { AppState, Locale } from '../types/domain';
 import { el, mountChildren } from '../utils/dom';
 import type { Component } from './Header';
 
+interface HeroQuickLink {
+  readonly href: string;
+  readonly tagKey: TranslationKey;
+  readonly titleKey: TranslationKey;
+}
+
+const HERO_LINKS: readonly HeroQuickLink[] = [
+  { href: '#territorio', tagKey: 'navTerritory', titleKey: 'heroCardPlaces' },
+  { href: '#memoria', tagKey: 'navStories', titleKey: 'heroCardCustoms' },
+  { href: '#calendario', tagKey: 'navCalendar', titleKey: 'heroCardCalendar' },
+  { href: '#quechua', tagKey: 'navQuechua', titleKey: 'heroCardQuechua' },
+];
+
 export function createHero(): Component<AppState> {
   const section = el('section', { className: 'hero', id: 'top' });
   let lastLocale: Locale | null = null;
-  let lastSubmissionsCount = -1;
 
   function update(state: AppState): void {
-    const submissionsCount = state.communitySubmissions.length;
-    if (state.locale === lastLocale && submissionsCount === lastSubmissionsCount) {
+    if (state.locale === lastLocale) {
       return;
     }
     lastLocale = state.locale;
-    lastSubmissionsCount = submissionsCount;
-
     const { locale } = state;
-    const totalStories = STORIES.length + submissionsCount;
-
-    const stats = [
-      { value: String(GALLERY_PHOTOS.length), label: t(locale, 'statPhotos') },
-      { value: String(PLACES.length), label: t(locale, 'statPlaces') },
-      { value: String(QUECHUA_TERMS.length), label: t(locale, 'statQuechua') },
-      { value: String(totalStories), label: t(locale, 'statStories') },
-    ];
 
     const backdrop = el('div', { className: 'hero__media', attrs: { 'aria-hidden': 'true' } }, [
       el('img', {
@@ -50,23 +50,26 @@ export function createHero(): Component<AppState> {
         el('div', { className: 'hero__actions' }, [
           el('a', {
             className: 'btn btn--primary btn--lg',
-            attrs: { href: '#galeria' },
+            attrs: { href: '#memoria' },
             text: t(locale, 'heroPrimaryCta'),
           }),
           el('a', {
             className: 'btn btn--glass btn--lg',
-            attrs: { href: '#aportar' },
+            attrs: { href: '#calendario' },
             text: t(locale, 'heroSecondaryCta'),
           }),
         ]),
       ]),
       el(
-        'div',
-        { className: 'hero__stats' },
-        stats.map((stat) =>
-          el('div', { className: 'hero-stat' }, [
-            el('span', { className: 'hero-stat__value', text: stat.value }),
-            el('span', { className: 'hero-stat__label', text: stat.label }),
+        'nav',
+        { className: 'hero__links', attrs: { 'aria-label': 'Explorar secciones' } },
+        HERO_LINKS.map((item) =>
+          el('a', { className: 'hero-link', attrs: { href: item.href } }, [
+            el('span', { className: 'hero-link__tag', text: t(locale, item.tagKey) }),
+            el('span', { className: 'hero-link__row' }, [
+              el('strong', { className: 'hero-link__title', text: t(locale, item.titleKey) }),
+              el('span', { className: 'hero-link__arrow', attrs: { 'aria-hidden': 'true' }, text: '→' }),
+            ]),
           ])
         )
       ),

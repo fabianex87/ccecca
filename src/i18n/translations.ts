@@ -9,43 +9,34 @@ import type {
   StoryCategory,
 } from '../types/domain';
 
-/**
- * Dizionario di traduzioni strettamente tipizzato.
- * Usando `satisfies Record<Locale, ...>` TypeScript verifica che
- * `es` e `it` abbiano ESATTAMENTE le stesse chiavi.
- */
 const esTranslations = {
   brandName: 'Ccecca Viva',
   brandSubtitle: 'Valle del Sondondo · Lucanas · Ayacucho, Perú',
-  navGallery: 'Galería',
-  navTerritory: 'Lugares y Agua',
+  navTerritory: 'Lugares emblemáticos',
   navQuechua: 'Quechua',
-  navStories: 'Memoria',
+  navStories: 'Costumbres',
   navCalendar: 'Calendario',
   navContribute: 'Compartir',
 
   heroKicker: 'Valle del Sondondo · Quechua · Español · Italiano',
-  heroTitle: 'La memoria viva, las aguas y las raíces de Ccecca.',
+  heroTitle: 'Costumbres, fiestas, aguas y raíces vivas de Ccecca.',
   heroLead:
-    'Un espacio dedicado a conservar las costumbres, la lengua quechua, el patrimonio de piedra y la belleza natural de Ccecca para las familias del pueblo y los paisanos en el mundo.',
-  heroPrimaryCta: 'Ver fotografías de Ccecca',
-  heroSecondaryCta: 'Compartir un recuerdo',
-  statPhotos: 'Fotografías del pueblo',
-  statStories: 'Relatos y costumbres',
-  statQuechua: 'Voces quechuas',
-  statPlaces: 'Lugares emblemáticos',
+    'Un hogar digital para celebrar las danzas tradicionales, la lengua quechua, las fiestas del pueblo, las cataratas y los lugares emblemáticos de Ccecca.',
+  heroPrimaryCta: 'Descubrir costumbres',
+  heroSecondaryCta: 'Ver calendario de fiestas',
+  heroCardPlaces: 'Plaza, campanario y cataratas',
+  heroCardCustoms: 'Negritos, Yunza, Tijeras y más',
+  heroCardCalendar: 'Fiestas y faenas del año',
+  heroCardQuechua: 'Voces vivas de Ayacucho',
 
-  galleryTitle: 'Postales reales de Ccecca',
-  gallerySubtitle:
-    'Recorre la plaza central, el arco de piedra, el campanario y las vistas verdes de nuestro pueblo en el corazón del Valle del Sondondo.',
   galleryPrev: 'Foto anterior',
   galleryNext: 'Foto siguiente',
   galleryPlay: 'Reproducir',
   galleryPause: 'Pausar',
 
-  territoryTitle: 'Cataratas, plaza, campanario y mirador',
+  territoryTitle: 'Lugares emblemáticos de Ccecca',
   territorySubtitle:
-    'Rincones que definen la identidad de Ccecca: cursos de agua cristalina, arquitectura tradicional en piedra y paisajes abiertos hacia el valle.',
+    'Recorre en fotografías la plaza central, el arco y campanario de piedra, las vistas del valle y las cataratas, con su temporada ideal y recomendaciones de cuidado.',
   seasonLabel: 'Temporada recomendada',
   cautionLabel: 'Precaución',
   careNoteLabel: 'Cuidado del lugar',
@@ -56,35 +47,38 @@ const esTranslations = {
   quechuaSpotlightHint: 'Palabra destacada · Quechua Chanka',
   pronunciationLabel: 'Pronunciación aprox.',
 
-  storiesTitle: 'Memoria oral y costumbres',
+  storiesTitle: 'Costumbres, danzas y tradiciones de Ccecca',
   storiesSubtitle:
-    'Relatos sobre el agua, las faenas comunales, la cocina tradicional y las fiestas que unen a generaciones de cceccanos.',
-  searchPlaceholder: 'Buscar por palabra, tema o narrador...',
-  filterAll: 'Todos',
-  noStoriesFound: 'No hay relatos que coincidan con ese filtro.',
-  narratorLabel: 'Narrado por',
+    'Desde la Fiesta de Negritos, Bajada de Reyes y Pastores y Hualyas hasta los Carnavales con Yunza, el Pipolo y los Danzantes de Tijeras.',
+  searchPlaceholder: 'Buscar costumbre, danza o fiesta...',
+  filterAll: 'Todas',
+  noStoriesFound: 'No hay costumbres que coincidan con ese filtro.',
+  narratorLabel: 'Tradición',
+  customsCountLabel: 'tradiciones',
+  customsPrev: 'Anterior',
+  customsNext: 'Siguiente',
 
   calendarTitle: 'Calendario de fiestas y faenas',
   calendarSubtitle:
-    'El ritmo del año en Ccecca: celebraciones tradicionales, trabajos comunales (faenas) y el ciclo de la tierra y el agua.',
+    'El ritmo del año en Ccecca: Bajada de Reyes, Carnavales con Yunza y Pipolo, cosecha, Fiesta del Agua con Danzantes de Tijeras y Fiesta de Negritos.',
 
   contributeTitle: 'Comparte una memoria de Ccecca',
   contributeSubtitle:
-    '¿Recuerdas una canción, una receta de familia, el nombre antiguo de un camino o una anécdota de tus abuelos? Escríbela aquí para conservarla y exportarla cuando quieras.',
+    '¿Recuerdas una canción, una anécdota de los Carnavales, un paso de los Pastores o una receta familiar? Escríbela aquí para conservarla y exportarla cuando quieras.',
   contributeCardTitle: 'Tu familia guarda historia que no está en ningún libro',
   contributeCardLead:
-    'Una receta, el nombre de una quebrada o una canción en quechua bastan para que las próximas generaciones no pierdan sus raíces.',
+    'Una receta, el nombre de una quebrada o una copla de carnaval bastan para que las próximas generaciones no pierdan sus raíces.',
   fieldAuthor: 'Tu nombre',
   fieldAuthorPlaceholder: 'Ej. María Quispe o familia de...',
   fieldRelation: 'Vínculo con Ccecca',
   fieldRelationPlaceholder: 'Ej. Nieta en Italia / Paisano en Lima / Comunero',
   fieldCategory: 'Tema',
   fieldTitle: 'Título del recuerdo',
-  fieldTitlePlaceholder: 'Ej. Cómo preparábamos la patasca en la fiesta...',
+  fieldTitlePlaceholder: 'Ej. Los Carnavales con Yunza en la plaza...',
   fieldQuechua: 'Palabra o frase en quechua (opcional)',
-  fieldQuechuaPlaceholder: 'Ej. Yaku, Ayni, Sumac...',
+  fieldQuechuaPlaceholder: 'Ej. Yaku, Ayni, Pukllay...',
   fieldBody: 'Relato o apunte',
-  fieldBodyPlaceholder: 'Cuenta los detalles: lugares, personas, época del año...',
+  fieldBodyPlaceholder: 'Cuenta los detalles: música, lugares, personas, época del año...',
   submitButton: 'Guardar recuerdo',
   exportButton: 'Exportar recuerdos (JSON)',
   clearLocalButton: 'Limpiar lista',
@@ -98,8 +92,23 @@ const esTranslations = {
   errBodyShort: 'Cuenta un poco más de detalle (al menos 20 caracteres).',
 
   footerNote:
-    'Espacio cultural dedicado a preservar la historia, las fotografías, la lengua quechua y las costumbres vivas de Ccecca.',
+    'Espacio cultural dedicado a preservar las costumbres, fiestas tradicionales, fotografías, lengua quechua y memoria viva de Ccecca.',
   footerBuiltWith: 'Ccecca · Valle del Sondondo · Ayacucho, Perú',
+
+  themeButton: 'Colores',
+  themeTitle: 'Paleta de 5 colores',
+  themeSubtitle: 'Elige una combinación o ajusta los 5 colores en vivo para toda la web.',
+  themePresetsLabel: 'Paletas listas',
+  themeCustomLabel: 'Personaliza los 5 colores',
+  themeBg: 'Fondo',
+  themeSurface: 'Tarjetas',
+  themeText: 'Texto',
+  themePrimary: 'Acento 1',
+  themeSecondary: 'Acento 2',
+  themeCopyCss: 'Copiar CSS',
+  themeCopied: '¡Copiado!',
+  themeReset: 'Restablecer',
+  themeClose: 'Cerrar panel de colores',
 } as const;
 
 export type TranslationKey = keyof typeof esTranslations;
@@ -107,35 +116,31 @@ export type TranslationKey = keyof typeof esTranslations;
 const itTranslations: Record<TranslationKey, string> = {
   brandName: 'Ccecca Viva',
   brandSubtitle: 'Valle del Sondondo · Lucanas · Ayacucho, Perù',
-  navGallery: 'Galleria',
-  navTerritory: 'Luoghi e Acqua',
+  navTerritory: 'Luoghi emblematici',
   navQuechua: 'Quechua',
-  navStories: 'Memoria',
+  navStories: 'Usanze',
   navCalendar: 'Calendario',
   navContribute: 'Condividi',
 
   heroKicker: 'Valle del Sondondo · Quechua · Spagnolo · Italiano',
-  heroTitle: 'La memoria viva, le acque e le radici di Ccecca.',
+  heroTitle: 'Usanze, feste, acque e radici vive di Ccecca.',
   heroLead:
-    'Uno spazio dedicato a custodire le usanze, la lingua quechua, il patrimonio in pietra e la bellezza naturale di Ccecca per le famiglie del paese e i compaesani nel mondo.',
-  heroPrimaryCta: 'Guarda le foto di Ccecca',
-  heroSecondaryCta: 'Condividi un ricordo',
-  statPhotos: 'Fotografie del paese',
-  statStories: 'Racconti e usanze',
-  statQuechua: 'Voci quechua',
-  statPlaces: 'Luoghi simbolo',
+    'Una casa digitale per celebrare le danze tradizionali, la lingua quechua, le feste del paese, le cascate e i luoghi emblematici di Ccecca.',
+  heroPrimaryCta: 'Scopri le usanze',
+  heroSecondaryCta: 'Vedi calendario feste',
+  heroCardPlaces: 'Piazza, campanile e cascate',
+  heroCardCustoms: 'Negritos, Yunza, Tijeras e altro',
+  heroCardCalendar: 'Feste e faenas dell’anno',
+  heroCardQuechua: 'Voci vive di Ayacucho',
 
-  galleryTitle: 'Cartoline reali di Ccecca',
-  gallerySubtitle:
-    'Esplora la piazza centrale, l’arco in pietra, il campanile storico e la vista verde sul nostro paese nel cuore della Valle del Sondondo.',
   galleryPrev: 'Foto precedente',
   galleryNext: 'Foto successiva',
   galleryPlay: 'Avvia',
   galleryPause: 'Pausa',
 
-  territoryTitle: 'Cascate, piazza, campanile e mirador',
+  territoryTitle: 'Luoghi emblematici di Ccecca',
   territorySubtitle:
-    'Angoli che raccontano l’identità di Ccecca: corsi d’acqua cristallina, architettura storica in pietra e panorami aperti sulla valle.',
+    'Esplora in fotografia la piazza centrale, l’arco e il campanile in pietra, i panorami sulla valle e le cascate, con la stagione consigliata e le note di cura.',
   seasonLabel: 'Stagione consigliata',
   cautionLabel: 'Attenzione',
   careNoteLabel: 'Cura del luogo',
@@ -146,35 +151,38 @@ const itTranslations: Record<TranslationKey, string> = {
   quechuaSpotlightHint: 'Parola in evidenza · Quechua Chanka',
   pronunciationLabel: 'Pronuncia indicativa',
 
-  storiesTitle: 'Memoria orale e usanze',
+  storiesTitle: 'Usanze, danze e tradizioni di Ccecca',
   storiesSubtitle:
-    'Racconti sull’acqua, sulle faenas comunitarie, sulla cucina tradizionale e sulle feste che uniscono generazioni di famiglie di Ccecca.',
-  searchPlaceholder: 'Cerca per parola, tema o narratore...',
-  filterAll: 'Tutti',
-  noStoriesFound: 'Nessun racconto corrisponde a questo filtro.',
-  narratorLabel: 'Raccontato da',
+    'Dalla Fiesta de Negritos, Bajada de Reyes e Pastores y Hualyas fino ai Carnavales con Yunza, il Pipolo e i Danzantes de Tijeras.',
+  searchPlaceholder: 'Cerca usanza, danza o festa...',
+  filterAll: 'Tutte',
+  noStoriesFound: 'Nessuna usanza corrisponde a questo filtro.',
+  narratorLabel: 'Tradizione',
+  customsCountLabel: 'tradizioni',
+  customsPrev: 'Precedente',
+  customsNext: 'Successiva',
 
   calendarTitle: 'Calendario di feste e faenas',
   calendarSubtitle:
-    'Il ritmo dell’anno a Ccecca: celebrazioni tradizionali, lavori comunitari (faenas) e il ciclo della terra e dell’acqua.',
+    'Il ritmo dell’anno a Ccecca: Bajada de Reyes, Carnavales con Yunza e Pipolo, raccolto, Festa dell’Acqua con Danzantes de Tijeras e Fiesta de Negritos.',
 
   contributeTitle: 'Condividi una memoria di Ccecca',
   contributeSubtitle:
-    'Ricordi un canto, una ricetta di famiglia, il nome antico di un sentiero o un aneddoto dei tuoi nonni? Scrivilo qui per conservarlo ed esportarlo quando vuoi.',
+    'Ricordi un canto, un aneddoto dei Carnavales, una danza dei Pastores o una ricetta di famiglia? Scrivilo qui per conservarlo ed esportarlo quando vuoi.',
   contributeCardTitle: 'La tua famiglia custodisce una storia che non sta sui libri',
   contributeCardLead:
-    'Una ricetta, il nome di un sentiero o un canto in quechua bastano perché le prossime generazioni non perdano le proprie radici.',
+    'Una ricetta, il nome di un sentiero o un canto di carnevale bastano perché le prossime generazioni non perdano le proprie radici.',
   fieldAuthor: 'Il tuo nome',
   fieldAuthorPlaceholder: 'Es. Maria Quispe o famiglia di...',
   fieldRelation: 'Legame con Ccecca',
   fieldRelationPlaceholder: 'Es. Nipote in Italia / Compaesano a Lima / Comunero',
   fieldCategory: 'Tema',
   fieldTitle: 'Titolo del ricordo',
-  fieldTitlePlaceholder: 'Es. Come preparavamo la patasca per la festa...',
+  fieldTitlePlaceholder: 'Es. I Carnavales con Yunza in piazza...',
   fieldQuechua: 'Parola o frase in quechua (opzionale)',
-  fieldQuechuaPlaceholder: 'Es. Yaku, Ayni, Sumac...',
+  fieldQuechuaPlaceholder: 'Es. Yaku, Ayni, Pukllay...',
   fieldBody: 'Racconto o appunto',
-  fieldBodyPlaceholder: 'Racconta i dettagli: luoghi, persone, periodo dell’anno...',
+  fieldBodyPlaceholder: 'Racconta i dettagli: musica, luoghi, persone, periodo dell’anno...',
   submitButton: 'Salva ricordo',
   exportButton: 'Esporta ricordi (JSON)',
   clearLocalButton: 'Svuota elenco',
@@ -188,8 +196,23 @@ const itTranslations: Record<TranslationKey, string> = {
   errBodyShort: 'Aggiungi qualche dettaglio in più (almeno 20 caratteri).',
 
   footerNote:
-    'Spazio culturale dedicato a custodire la storia, le fotografie, la lingua quechua e le usanze vive di Ccecca.',
+    'Spazio culturale dedicato a custodire le usanze, le feste tradizionali, le fotografie, la lingua quechua e la memoria viva di Ccecca.',
   footerBuiltWith: 'Ccecca · Valle del Sondondo · Ayacucho, Perù',
+
+  themeButton: 'Colori',
+  themeTitle: 'Palette a 5 colori',
+  themeSubtitle: 'Scegli una palette pronta o modifica i 5 colori dal vivo su tutto il sito.',
+  themePresetsLabel: 'Palette pronte',
+  themeCustomLabel: 'Personalizza i 5 colori',
+  themeBg: 'Sfondo',
+  themeSurface: 'Card',
+  themeText: 'Testo',
+  themePrimary: 'Accento 1',
+  themeSecondary: 'Accento 2',
+  themeCopyCss: 'Copia CSS',
+  themeCopied: 'Copiato!',
+  themeReset: 'Ripristina',
+  themeClose: 'Chiudi pannello colori',
 };
 
 const translations = {
@@ -197,21 +220,20 @@ const translations = {
   it: itTranslations,
 } satisfies Record<Locale, Record<TranslationKey, string>>;
 
-/** Restituisce una stringa UI tradotta con autocompletamento e controllo chiavi a compile-time. */
 export function t(locale: Locale, key: TranslationKey): string {
   return translations[locale][key];
 }
 
-/** Estrae la lingua corretta da un oggetto `LocalizedText`. */
 export function pickText(text: LocalizedText, locale: Locale): string {
   return text[locale];
 }
 
 export const STORY_CATEGORY_LABELS: Readonly<Record<StoryCategory, LocalizedText>> = {
-  costumbres: { es: 'Costumbres y Faenas', it: 'Usanze e Faenas' },
+  fiestas: { es: 'Fiestas tradicionales', it: 'Feste tradizionali' },
+  danzas: { es: 'Danzas y Música', it: 'Danze e Musica' },
+  costumbres: { es: 'Faenas y Ayni', it: 'Faenas e Ayni' },
   agua: { es: 'Agua y Cataratas', it: 'Acqua e Cascate' },
   gastronomia: { es: 'Gastronomía', it: 'Gastronomia' },
-  fiestas: { es: 'Fiestas y Música', it: 'Feste e Musica' },
 };
 
 export const PLACE_CATEGORY_LABELS: Readonly<Record<PlaceCategory, LocalizedText>> = {
