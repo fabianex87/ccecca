@@ -1,59 +1,74 @@
 import type { PaletteColors, ThemePreset } from '../types/domain';
 
+/**
+ * 6 palette davvero diverse tra loro (nessuno sfondo ripetuto),
+ * pensate per confrontare stili opposti prima di personalizzare i 5 colori.
+ */
 export const THEME_PRESETS: readonly ThemePreset[] = [
   {
-    id: 'pietra-terracotta',
-    name: { es: 'Piedra y Terracota', it: 'Pietra e Terracotta' },
+    id: 'arena-terracota',
+    name: { es: 'Arena & Terracota', it: 'Sabbia & Terracotta' },
     colors: {
-      background: '#1A1411',
-      surface: '#281F1A',
-      text: '#F7EFE5',
-      primary: '#D9532F',
-      secondary: '#E8A849',
+      background: '#F6EFE6',
+      surface: '#E9DDD0',
+      text: '#2C221E',
+      primary: '#C85A32',
+      secondary: '#3F7D63',
     },
   },
   {
-    id: 'notte-acqua',
-    name: { es: 'Noche Andina y Agua', it: 'Notte Andina e Acqua' },
+    id: 'studio-minimal',
+    name: { es: 'Blanco Estudio (Apple)', it: 'Studio Minimal (Apple)' },
     colors: {
-      background: '#0C141D',
-      surface: '#152232',
-      text: '#F1F5F9',
-      primary: '#14B8A6',
-      secondary: '#F59E0B',
+      background: '#F5F5F7',
+      surface: '#FFFFFF',
+      text: '#1D1D1F',
+      primary: '#0071E3',
+      secondary: '#FF6B35',
     },
   },
   {
-    id: 'valle-verde',
-    name: { es: 'Valle Verde y Piedra', it: 'Valle Verde e Pietra' },
+    id: 'midnight-royal',
+    name: { es: 'Azul Noche (Stripe)', it: 'Blu Notte (Stripe)' },
     colors: {
-      background: '#111A16',
-      surface: '#1B2922',
-      text: '#F2F6F0',
-      primary: '#3AA66B',
-      secondary: '#E5A84B',
+      background: '#0F172A',
+      surface: '#1E293B',
+      text: '#F8FAFC',
+      primary: '#38BDF8',
+      secondary: '#FB923C',
     },
   },
   {
-    id: 'luce-andina',
-    name: { es: 'Luz Andina (Claro)', it: 'Luce Andina (Chiaro)' },
+    id: 'sunset-coral',
+    name: { es: 'Atardecer & Burdeos', it: 'Tramonto & Bordeaux' },
     colors: {
-      background: '#F4EDE3',
-      surface: '#FFFBF5',
-      text: '#231A15',
-      primary: '#C44827',
-      secondary: '#187B82',
+      background: '#FCEEE6',
+      surface: '#FFFBF8',
+      text: '#3B1F2B',
+      primary: '#D64550',
+      secondary: '#E09F3E',
     },
   },
   {
-    id: 'manta-ayacucho',
-    name: { es: 'Manta Ayacuchana', it: 'Tessuto Ayacuchano' },
+    id: 'nordic-mist',
+    name: { es: 'Bruma Nórdica', it: 'Brezza Nordica' },
     colors: {
-      background: '#1A1015',
-      surface: '#291922',
-      text: '#FBF2F5',
-      primary: '#E04868',
-      secondary: '#EAB308',
+      background: '#E8F0EE',
+      surface: '#FFFFFF',
+      text: '#132A2E',
+      primary: '#0F766E',
+      secondary: '#D97706',
+    },
+  },
+  {
+    id: 'espresso-gold',
+    name: { es: 'Espresso & Oro', it: 'Espresso & Oro' },
+    colors: {
+      background: '#1C1613',
+      surface: '#2A211C',
+      text: '#F5ECE4',
+      primary: '#E5A93C',
+      secondary: '#E06D44',
     },
   },
 ];
@@ -131,48 +146,59 @@ function getRelativeLuminance(hex: string): number {
 }
 
 function getContrastInk(hex: string): string {
-  return getRelativeLuminance(hex) > 0.42 ? '#161210' : '#FFFFFF';
+  return getRelativeLuminance(hex) > 0.45 ? '#161C24' : '#FFFFFF';
 }
 
 /**
  * Applica i 5 colori principali e le loro sfumature derivate al `:root` del documento.
- * Così tutto il sito resta coerente con una singola palette a 5 colori.
  */
 export function applyPaletteToDocument(palette: PaletteColors): void {
   const root = document.documentElement.style;
   const isLightTheme = getRelativeLuminance(palette.background) > 0.45;
 
-  const bgAlt = mixHex(palette.background, palette.surface, 0.45);
-  const surfaceRaised = mixHex(palette.surface, palette.text, isLightTheme ? 0.03 : 0.06);
-  const inputBg = mixHex(palette.background, palette.surface, isLightTheme ? 0.85 : 0.35);
+  const bgAlt = isLightTheme
+    ? mixHex(palette.background, palette.text, 0.04)
+    : mixHex(palette.background, palette.surface, 0.45);
+  const surfaceRaised = isLightTheme
+    ? mixHex(palette.surface, '#FFFFFF', 0.48)
+    : mixHex(palette.surface, palette.text, 0.07);
+  const inputBg = isLightTheme
+    ? mixHex(palette.surface, '#FFFFFF', 0.7)
+    : mixHex(palette.background, palette.surface, 0.35);
 
   root.setProperty('--c-bg', palette.background);
   root.setProperty('--c-bg-alt', bgAlt);
-  root.setProperty('--c-bg-glass', hexToRgba(palette.background, 0.84));
+  root.setProperty('--c-bg-glass', hexToRgba(palette.background, 0.88));
+  root.setProperty('--c-bg-glow-1', hexToRgba(palette.primary, isLightTheme ? 0.07 : 0.18));
+  root.setProperty('--c-bg-glow-2', hexToRgba(palette.secondary, isLightTheme ? 0.07 : 0.16));
   root.setProperty('--c-surface', palette.surface);
   root.setProperty('--c-surface-raised', surfaceRaised);
   root.setProperty('--c-input-bg', inputBg);
 
   root.setProperty('--c-text', palette.text);
-  root.setProperty('--c-text-muted', hexToRgba(palette.text, 0.72));
-  root.setProperty('--c-text-soft', hexToRgba(palette.text, 0.54));
+  root.setProperty('--c-text-muted', hexToRgba(palette.text, 0.74));
+  root.setProperty('--c-text-soft', hexToRgba(palette.text, 0.56));
+  root.setProperty('--c-on-text', getContrastInk(palette.text));
 
-  root.setProperty('--c-border', hexToRgba(palette.text, isLightTheme ? 0.14 : 0.15));
+  root.setProperty('--c-border', hexToRgba(palette.text, isLightTheme ? 0.12 : 0.16));
   root.setProperty('--c-border-strong', hexToRgba(palette.text, isLightTheme ? 0.24 : 0.28));
 
   root.setProperty('--c-primary', palette.primary);
-  root.setProperty('--c-primary-hover', mixHex(palette.primary, palette.text, 0.14));
+  root.setProperty(
+    '--c-primary-hover',
+    mixHex(palette.primary, isLightTheme ? '#000000' : '#FFFFFF', 0.12)
+  );
   root.setProperty('--c-primary-soft', hexToRgba(palette.primary, isLightTheme ? 0.14 : 0.22));
-  root.setProperty('--c-primary-glow', hexToRgba(palette.primary, 0.32));
+  root.setProperty('--c-primary-glow', hexToRgba(palette.primary, isLightTheme ? 0.24 : 0.32));
   root.setProperty('--c-on-primary', getContrastInk(palette.primary));
 
   root.setProperty('--c-secondary', palette.secondary);
-  root.setProperty('--c-secondary-soft', hexToRgba(palette.secondary, isLightTheme ? 0.15 : 0.2));
+  root.setProperty('--c-secondary-soft', hexToRgba(palette.secondary, isLightTheme ? 0.14 : 0.22));
   root.setProperty('--c-on-secondary', getContrastInk(palette.secondary));
 
   root.setProperty(
     '--c-shadow',
-    isLightTheme ? 'rgba(28, 20, 14, 0.09)' : 'rgba(0, 0, 0, 0.38)'
+    isLightTheme ? hexToRgba(palette.text, 0.09) : 'rgba(0, 0, 0, 0.38)'
   );
 }
 
