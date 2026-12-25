@@ -1,5 +1,5 @@
 /**
- * Modello di dominio di "Ccecca Viva".
+ * Modello di dominio di "Ccecca".
  *
  * Concetti TypeScript utilizzati:
  * - Union types letterali (es. 'es' | 'it') per evitare stringhe libere soggette a errori

@@ -1,4 +1,4 @@
-# Allenarsi con TypeScript su "Ccecca Viva"
+# Allenarsi con TypeScript su "Ccecca"
 
 Questo progetto usa **Vite + TypeScript puro** (`strict: true`, zero framework) così puoi vedere e toccare con mano TypeScript applicato a un progetto reale.
 

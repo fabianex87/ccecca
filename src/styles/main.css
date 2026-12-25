@@ -1,5 +1,5 @@
 /*
- * Ccecca Viva — Unified 5-Color Design System
+ * Ccecca — Unified 5-Color Design System
  *
  * Tutto il sito lavora con UNA SOLA palette di 5 colori gestita in TypeScript (`src/utils/theme.ts`):
  * 1. --c-bg        (Sfondo)
@@ -678,6 +678,7 @@ a {
     opacity: 0.4;
     transform: scale(1.012);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -716,12 +717,10 @@ a {
 .carousel-stage__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(12, 10, 9, 0.54) 0%,
-    rgba(12, 10, 9, 0.04) 36%,
-    rgba(12, 10, 9, 0.22) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(12, 10, 9, 0.54) 0%,
+      rgba(12, 10, 9, 0.04) 36%,
+      rgba(12, 10, 9, 0.22) 100%);
   pointer-events: none;
 }
 

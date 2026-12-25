@@ -10,7 +10,7 @@ import type {
 } from '../types/domain';
 
 const esTranslations = {
-  brandName: 'Ccecca Viva',
+  brandName: 'Ccecca',
   brandSubtitle: 'Valle del Sondondo · Lucanas · Ayacucho, Perú',
   navTerritory: 'Lugares emblemáticos',
   navQuechua: 'Quechua',
@@ -114,7 +114,7 @@ const esTranslations = {
 export type TranslationKey = keyof typeof esTranslations;
 
 const itTranslations: Record<TranslationKey, string> = {
-  brandName: 'Ccecca Viva',
+  brandName: 'Ccecca',
   brandSubtitle: 'Valle del Sondondo · Lucanas · Ayacucho, Perù',
   navTerritory: 'Luoghi emblematici',
   navQuechua: 'Quechua',
