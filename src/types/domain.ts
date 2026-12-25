@@ -1,0 +1,98 @@
+/**
+ * Modello di dominio di "Ccecca Viva".
+ *
+ * Concetti TypeScript utilizzati:
+ * - Union types letterali (es. 'es' | 'it') per evitare stringhe libere soggette a errori
+ * - Utility types come `Readonly<...>` e `Record<K, V>`
+ * - Interfacce immutabili con `readonly` per proteggere i dati da mutazioni accidentali
+ */
+
+export type Locale = 'es' | 'it';
+
+/** Testo tradotto obbligatoriamente sia in spagnolo sia in italiano. */
+export type LocalizedText = Readonly<Record<Locale, string>>;
+
+export type StoryCategory = 'costumbres' | 'agua' | 'gastronomia' | 'fiestas';
+
+export interface QuechuaQuote {
+  readonly text: string;
+  readonly translation: LocalizedText;
+}
+
+export interface QuechuaTerm {
+  readonly id: string;
+  readonly word: string;
+  readonly pronunciation: string;
+  readonly meaning: LocalizedText;
+  readonly context: LocalizedText;
+}
+
+export interface Story {
+  readonly id: string;
+  readonly category: StoryCategory;
+  readonly title: LocalizedText;
+  readonly narrator: string;
+  readonly period?: string;
+  readonly quechuaQuote?: QuechuaQuote;
+  readonly body: LocalizedText;
+}
+
+export interface GalleryPhoto {
+  readonly id: string;
+  readonly imageUrl: string;
+  readonly title: LocalizedText;
+  readonly location: string;
+  readonly caption: LocalizedText;
+}
+
+export type PlaceCategory = 'catarata' | 'plaza' | 'patrimonio' | 'mirador';
+export type SeasonWindow = 'seco' | 'lluvias' | 'todo-el-anio';
+export type CautionLevel = 'bajo' | 'medio' | 'alto';
+
+export interface Place {
+  readonly id: string;
+  readonly category: PlaceCategory;
+  readonly name: string;
+  readonly quechuaName?: string;
+  readonly imageUrl?: string;
+  readonly bestSeason: SeasonWindow;
+  readonly caution: CautionLevel;
+  readonly description: LocalizedText;
+  readonly careNotes: LocalizedText;
+}
+
+export type MonthNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export type EventKind = 'fiesta' | 'faena' | 'cosecha' | 'siembra';
+
+export interface CalendarEvent {
+  readonly id: string;
+  readonly month: MonthNumber;
+  readonly kind: EventKind;
+  readonly name: LocalizedText;
+  readonly quechuaName?: string;
+  readonly description: LocalizedText;
+}
+
+/** Memoria condivisa dal visitatore tramite il form. */
+export interface CommunitySubmission {
+  readonly id: string;
+  readonly authorName: string;
+  readonly relation: string;
+  readonly category: StoryCategory;
+  readonly title: string;
+  readonly quechuaWord?: string;
+  readonly body: string;
+  readonly createdAtIso: string;
+}
+
+/** Stato globale dell'applicazione gestito dal nostro store tipizzato. */
+export interface AppState {
+  readonly locale: Locale;
+  readonly activeGalleryIndex: number;
+  readonly isGalleryAutoPlaying: boolean;
+  readonly selectedStoryCategory: StoryCategory | 'all';
+  readonly storySearchQuery: string;
+  readonly selectedQuechuaId: string;
+  readonly selectedEventKind: EventKind | 'all';
+  readonly communitySubmissions: readonly CommunitySubmission[];
+}

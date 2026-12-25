@@ -1,0 +1,17 @@
+{
+  "name": "ccecca-viva",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Archivio digitale comunitario per Ccecca (Valle del Sondondo, Ayacucho, Perú) — costruito con Vite e TypeScript puro",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vite": "^4.5.5"
+  }
+}
