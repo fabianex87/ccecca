@@ -2,14 +2,14 @@
  * Modello di dominio di "Ccecca".
  *
  * Concetti TypeScript utilizzati:
- * - Union types letterali (es. 'es' | 'it') per evitare stringhe libere soggette a errori
+ * - Union types letterali (es. 'es' | 'qu') per evitare stringhe libere soggette a errori
  * - Utility types come `Readonly<...>` e `Record<K, V>`
  * - Interfacce immutabili con `readonly` per proteggere i dati da mutazioni accidentali
  */
 
-export type Locale = 'es' | 'it';
+export type Locale = 'es' | 'qu';
 
-/** Testo tradotto obbligatoriamente sia in spagnolo sia in italiano. */
+/** Testo tradotto obbligatoriamente sia in spagnolo (`es`) sia in quechua (`qu`). */
 export type LocalizedText = Readonly<Record<Locale, string>>;
 
 export type StoryCategory = 'fiestas' | 'danzas' | 'costumbres' | 'agua' | 'gastronomia';

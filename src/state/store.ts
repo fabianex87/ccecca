@@ -44,14 +44,13 @@ function isCommunitySubmission(value: unknown): value is CommunitySubmission {
 function loadSavedLocale(): Locale {
   try {
     const raw = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (raw === 'es' || raw === 'it') {
+    if (raw === 'es' || raw === 'qu') {
       return raw;
     }
   } catch {
     // Se localStorage non è disponibile, torniamo al default.
   }
-  // Rileva lingua del browser: se inizia con "it" parte in italiano, altrimenti spagnolo.
-  return navigator.language.toLowerCase().startsWith('it') ? 'it' : 'es';
+  return navigator.language.toLowerCase().startsWith('qu') ? 'qu' : 'es';
 }
 
 function loadSavedSubmissions(): readonly CommunitySubmission[] {

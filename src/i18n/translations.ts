@@ -10,7 +10,7 @@ import type {
 } from '../types/domain';
 
 const esTranslations = {
-  brandName: 'Ccecca',
+  brandName: 'Ccecca Viva',
   brandSubtitle: 'Valle del Sondondo · Lucanas · Ayacucho, Perú',
   navTerritory: 'Lugares emblemáticos',
   navQuechua: 'Quechua',
@@ -18,7 +18,7 @@ const esTranslations = {
   navCalendar: 'Calendario',
   navContribute: 'Compartir',
 
-  heroKicker: 'Valle del Sondondo · Quechua · Español · Italiano',
+  heroKicker: 'Valle del Sondondo · Runasimi (Quechua) · Español',
   heroTitle: 'Costumbres, fiestas, aguas y raíces vivas de Ccecca.',
   heroLead:
     'Un hogar digital para celebrar las danzas tradicionales, la lengua quechua, las fiestas del pueblo, las cataratas y los lugares emblemáticos de Ccecca.',
@@ -71,7 +71,7 @@ const esTranslations = {
   fieldAuthor: 'Tu nombre',
   fieldAuthorPlaceholder: 'Ej. María Quispe o familia de...',
   fieldRelation: 'Vínculo con Ccecca',
-  fieldRelationPlaceholder: 'Ej. Nieta en Italia / Paisano en Lima / Comunero',
+  fieldRelationPlaceholder: 'Ej. Nieta en el exterior / Paisano en Lima / Comunero',
   fieldCategory: 'Tema',
   fieldTitle: 'Título del recuerdo',
   fieldTitlePlaceholder: 'Ej. Los Carnavales con Yunza en la plaza...',
@@ -113,111 +113,115 @@ const esTranslations = {
 
 export type TranslationKey = keyof typeof esTranslations;
 
-const itTranslations: Record<TranslationKey, string> = {
-  brandName: 'Ccecca',
-  brandSubtitle: 'Valle del Sondondo · Lucanas · Ayacucho, Perù',
-  navTerritory: 'Luoghi emblematici',
-  navQuechua: 'Quechua',
-  navStories: 'Usanze',
-  navCalendar: 'Calendario',
-  navContribute: 'Condividi',
+/**
+ * Traduzione in Quechua Chanka (Runasimi di Ayacucho, codice ISO 639-1 `qu`).
+ * Puoi perfezionare liberamente qualsiasi frase locale insieme agli anziani di Ccecca.
+ */
+const quTranslations: Record<TranslationKey, string> = {
+  brandName: 'Kawsachkaq Ccecca',
+  brandSubtitle: 'Sondondo Qichwa · Lucanas · Ayakuchu, Piruw',
+  navTerritory: 'Llaqta Chiqankuna',
+  navQuechua: 'Runasimi',
+  navStories: 'Kawsayninchik',
+  navCalendar: 'Wata Raymikuna',
+  navContribute: 'Willariy',
 
-  heroKicker: 'Valle del Sondondo · Quechua · Spagnolo · Italiano',
-  heroTitle: 'Usanze, feste, acque e radici vive di Ccecca.',
+  heroKicker: 'Sondondo Qichwa · Runasimi (Quechua) · Kastillanu',
+  heroTitle: 'Ccecca llaqtanchikpa kawsaynin, rayminkuna, yakunpas.',
   heroLead:
-    'Una casa digitale per celebrare le danze tradizionali, la lingua quechua, le feste del paese, le cascate e i luoghi emblematici di Ccecca.',
-  heroPrimaryCta: 'Scopri le usanze',
-  heroSecondaryCta: 'Vedi calendario feste',
-  heroCardPlaces: 'Piazza, campanile e cascate',
-  heroCardCustoms: 'Negritos, Yunza, Tijeras e altro',
-  heroCardCalendar: 'Feste e faenas dell’anno',
-  heroCardQuechua: 'Voci vive di Ayacucho',
+    'Kaypi waqaychanchik Ccecca llaqtapa tusuykunata, runasimita, raymikunata, paqchakunata hinallataq ñawpaq rumi wasikunata llapa ayllukunapaq.',
+  heroPrimaryCta: 'Kawsayninchikta qaway',
+  heroSecondaryCta: 'Wata raymikunata qaway',
+  heroCardPlaces: 'Hatun Pampa, kampanaryu, paqchakunapas',
+  heroCardCustoms: 'Negritos, Yunza, Danzaq, hukkunapas',
+  heroCardCalendar: 'Wata raymikuna, minkakunapas',
+  heroCardQuechua: 'Ayakuchu runasimipa rimaynin',
 
-  galleryPrev: 'Foto precedente',
-  galleryNext: 'Foto successiva',
-  galleryPlay: 'Avvia',
-  galleryPause: 'Pausa',
+  galleryPrev: 'Ñawpaq rikchay',
+  galleryNext: 'Qatiq rikchay',
+  galleryPlay: 'Purichiy',
+  galleryPause: 'Sayachiy',
 
-  territoryTitle: 'Luoghi emblematici di Ccecca',
+  territoryTitle: 'Ccecca llaqtapa sumaq chiqankuna',
   territorySubtitle:
-    'Esplora in fotografia la piazza centrale, l’arco e il campanile in pietra, i panorami sulla valle e le cascate, con la stagione consigliata e le note di cura.',
-  seasonLabel: 'Stagione consigliata',
-  cautionLabel: 'Attenzione',
-  careNoteLabel: 'Cura del luogo',
+    'Rikchaykunapi qaway Hatun Pampata, rumi punkuta, kampanaryuta, qichwa qawanata hinallataq paqchakunata, allin pachanwan kuyayninwan.',
+  seasonLabel: 'Allin pacha',
+  cautionLabel: 'Taktakuy / Yuyaywan',
+  careNoteLabel: 'Llaqtata kuyay',
 
-  quechuaTitle: 'Voci in Quechua Chanka',
+  quechuaTitle: 'Chanka Runasimipa Rimayninkuna',
   quechuaSubtitle:
-    'Parole che reggono la vita comunitaria ad Ayacucho. Seleziona una parola per scoprirne il significato e come si vive a Ccecca.',
-  quechuaSpotlightHint: 'Parola in evidenza · Quechua Chanka',
-  pronunciationLabel: 'Pronuncia indicativa',
+    'Ayakuchu ayllukunapa kawsayninta kallpachaq simikuna. Huk simita akllay imayna kasqanta yachanaykipaq.',
+  quechuaSpotlightHint: 'Akllasqa simi · Chanka Runasimi',
+  pronunciationLabel: 'Rimarinapaq',
 
-  storiesTitle: 'Usanze, danze e tradizioni di Ccecca',
+  storiesTitle: 'Ccecca llaqtapa kawsaynin, tusuynin, rayminkunapas',
   storiesSubtitle:
-    'Dalla Fiesta de Negritos, Bajada de Reyes e Pastores y Hualyas fino ai Carnavales con Yunza, il Pipolo e i Danzantes de Tijeras.',
-  searchPlaceholder: 'Cerca usanza, danza o festa...',
-  filterAll: 'Tutte',
-  noStoriesFound: 'Nessuna usanza corrisponde a questo filtro.',
-  narratorLabel: 'Tradizione',
-  customsCountLabel: 'tradizioni',
-  customsPrev: 'Precedente',
-  customsNext: 'Successiva',
+    'Fiesta de Negritos, Bajada de Reyes, Pastores y Hualyas, Carnavales con Yunza, Pipolo hinallataq Danzantes de Tijeras (Danzaq).',
+  searchPlaceholder: 'Raymita, tusuyta utaq kawsayta maskay...',
+  filterAll: 'Llapan',
+  noStoriesFound: 'Manam kanchu chay maskasqayki kawsay.',
+  narratorLabel: 'Kawsay / Ayllu',
+  customsCountLabel: 'kawsaykuna',
+  customsPrev: 'Ñawpaq',
+  customsNext: 'Qatiq',
 
-  calendarTitle: 'Calendario di feste e faenas',
+  calendarTitle: 'Wata raymikuna, minkakunapas',
   calendarSubtitle:
-    'Il ritmo dell’anno a Ccecca: Bajada de Reyes, Carnavales con Yunza e Pipolo, raccolto, Festa dell’Acqua con Danzantes de Tijeras e Fiesta de Negritos.',
+    'Ccecca llaqtapa wata puririynin: Bajada de Reyes, Pukllay Yunzawan Pipolowan, Aymuray, Yarqa Aspiy Danzaqwan, hinallataq Negritos raymi.',
 
-  contributeTitle: 'Condividi una memoria di Ccecca',
+  contributeTitle: 'Ccecca llaqtamanta yuyayniykita willariy',
   contributeSubtitle:
-    'Ricordi un canto, un aneddoto dei Carnavales, una danza dei Pastores o una ricetta di famiglia? Scrivilo qui per conservarlo ed esportarlo quando vuoi.',
-  contributeCardTitle: 'La tua famiglia custodisce una storia che non sta sui libri',
+    '¿Yuyankichu huk takita, pukllay willakuyta, awiluykikunapa mikuy ruwayninta utaq ñawpaq ñanpa sutinta? Kaypi qillqay waqaychanaykipaq.',
+  contributeCardTitle: 'Aylluykiqa mana qillqasqa hatun yuyaytam waqaychan',
   contributeCardLead:
-    'Una ricetta, il nome di un sentiero o un canto di carnevale bastano perché le prossime generazioni non perdano le proprie radici.',
-  fieldAuthor: 'Il tuo nome',
-  fieldAuthorPlaceholder: 'Es. Maria Quispe o famiglia di...',
-  fieldRelation: 'Legame con Ccecca',
-  fieldRelationPlaceholder: 'Es. Nipote in Italia / Compaesano a Lima / Comunero',
-  fieldCategory: 'Tema',
-  fieldTitle: 'Titolo del ricordo',
-  fieldTitlePlaceholder: 'Es. I Carnavales con Yunza in piazza...',
-  fieldQuechua: 'Parola o frase in quechua (opzionale)',
-  fieldQuechuaPlaceholder: 'Es. Yaku, Ayni, Pukllay...',
-  fieldBody: 'Racconto o appunto',
-  fieldBodyPlaceholder: 'Racconta i dettagli: musica, luoghi, persone, periodo dell’anno...',
-  submitButton: 'Salva ricordo',
-  exportButton: 'Esporta ricordi (JSON)',
-  clearLocalButton: 'Svuota elenco',
-  savedSuccess: 'Ricordo salvato! Ora appare nell’elenco qui sotto.',
-  communityListTitle: 'Ricordi salvati',
-  communityListEmpty: 'Non ci sono ancora ricordi aggiunti da questo dispositivo. Scrivi il primo!',
+    'Huk miski mikuy, huk wayqupa sutin utaq pukllay takiqa qatiq miraykuna mana qunqanankupaqmi kawsachin.',
+  fieldAuthor: 'Sutiyki',
+  fieldAuthorPlaceholder: 'Qillqay: María Quispe utaq aylluyki...',
+  fieldRelation: 'Cceccawan tupayniyki',
+  fieldRelationPlaceholder: 'Qillqay: Willkan / Limapi llaqtamasi / Ayllumasi',
+  fieldCategory: 'Imamanta',
+  fieldTitle: 'Yuyaypa sutin',
+  fieldTitlePlaceholder: 'Qillqay: Hatun Pampapi Pukllay Yunzawan...',
+  fieldQuechua: 'Runasimi simi utaq rimay (munaspaqa)',
+  fieldQuechuaPlaceholder: 'Qillqay: Yaku, Ayni, Pukllay...',
+  fieldBody: 'Willakuy',
+  fieldBodyPlaceholder: 'Allinta willariy: taki, chiqan, runakuna, ima killapi...',
+  submitButton: 'Yuyayta waqaychay',
+  exportButton: 'Yuyaykunata urquy (JSON)',
+  clearLocalButton: 'Pichay',
+  savedSuccess: '¡Yuyayniyki waqaychasqañam! Uraypi rikukunñam.',
+  communityListTitle: 'Waqaychasqa yuyaykuna',
+  communityListEmpty: 'Manaraqmi kanchu qillqasqa yuyaykuna. ¡Ñawpaqta qillqariy!',
 
-  errAuthorShort: 'Inserisci il tuo nome (almeno 2 caratteri).',
-  errRelationShort: 'Indica il tuo legame con Ccecca (almeno 3 caratteri).',
-  errTitleShort: 'Il titolo deve avere almeno 5 caratteri.',
-  errBodyShort: 'Aggiungi qualche dettaglio in più (almeno 20 caratteri).',
+  errAuthorShort: 'Sutiykita qillqay (2 qillqamanta aswanta).',
+  errRelationShort: 'Cceccawan tupayniykita willay (3 qillqamanta aswanta).',
+  errTitleShort: 'Yuyaypa sutinqa 5 qillqamanta aswan kanan.',
+  errBodyShort: 'Aswanta willariy (20 qillqamanta aswanta).',
 
   footerNote:
-    'Spazio culturale dedicato a custodire le usanze, le feste tradizionali, le fotografie, la lingua quechua e la memoria viva di Ccecca.',
-  footerBuiltWith: 'Ccecca · Valle del Sondondo · Ayacucho, Perù',
+    'Ccecca llaqtapa kawsayninta, rayminkunata, rikchayninkunata hinallataq runasiminta waqaychanapaq wasi.',
+  footerBuiltWith: 'Ccecca · Sondondo Qichwa · Ayakuchu, Piruw',
 
-  themeButton: 'Colori',
-  themeTitle: 'Palette a 5 colori',
-  themeSubtitle: 'Scegli una palette pronta o modifica i 5 colori dal vivo su tutto il sito.',
-  themePresetsLabel: 'Palette pronte',
-  themeCustomLabel: 'Personalizza i 5 colori',
-  themeBg: 'Sfondo',
-  themeSurface: 'Card',
-  themeText: 'Testo',
-  themePrimary: 'Accento 1',
-  themeSecondary: 'Accento 2',
-  themeCopyCss: 'Copia CSS',
-  themeCopied: 'Copiato!',
-  themeReset: 'Ripristina',
-  themeClose: 'Chiudi pannello colori',
+  themeButton: 'Llimpikuna',
+  themeTitle: 'Pichqa llimpi akllana',
+  themeSubtitle: 'Huk llimpi huñuta akllay utaq pichqa llimpikunata munayniykiman tikray.',
+  themePresetsLabel: 'Allichasqa llimpikuna',
+  themeCustomLabel: 'Pichqa llimpikunata tikray',
+  themeBg: 'Pampa',
+  themeSurface: 'Rapikuna',
+  themeText: 'Qillqa',
+  themePrimary: 'Llimpi 1',
+  themeSecondary: 'Llimpi 2',
+  themeCopyCss: 'CSS qillqata apay',
+  themeCopied: '¡Apasqañam!',
+  themeReset: 'Ñawpaqman kutichiy',
+  themeClose: 'Llimpi qawanata wichqay',
 };
 
 const translations = {
   es: esTranslations,
-  it: itTranslations,
+  qu: quTranslations,
 } satisfies Record<Locale, Record<TranslationKey, string>>;
 
 export function t(locale: Locale, key: TranslationKey): string {
@@ -229,50 +233,50 @@ export function pickText(text: LocalizedText, locale: Locale): string {
 }
 
 export const STORY_CATEGORY_LABELS: Readonly<Record<StoryCategory, LocalizedText>> = {
-  fiestas: { es: 'Fiestas tradicionales', it: 'Feste tradizionali' },
-  danzas: { es: 'Danzas y Música', it: 'Danze e Musica' },
-  costumbres: { es: 'Faenas y Ayni', it: 'Faenas e Ayni' },
-  agua: { es: 'Agua y Cataratas', it: 'Acqua e Cascate' },
-  gastronomia: { es: 'Gastronomía', it: 'Gastronomia' },
+  fiestas: { es: 'Fiestas tradicionales', qu: 'Llaqta Raymikuna' },
+  danzas: { es: 'Danzas y Música', qu: 'Tusuykuna, Takikunapas' },
+  costumbres: { es: 'Faenas y Ayni', qu: 'Minka, Aynipas' },
+  agua: { es: 'Agua y Cataratas', qu: 'Yaku, Paqchakunapas' },
+  gastronomia: { es: 'Gastronomía', qu: 'Miski Mikuykuna' },
 };
 
 export const PLACE_CATEGORY_LABELS: Readonly<Record<PlaceCategory, LocalizedText>> = {
-  catarata: { es: 'Catarata / Agua', it: 'Cascata / Acqua' },
-  plaza: { es: 'Plaza Central', it: 'Piazza Centrale' },
-  patrimonio: { es: 'Patrimonio en piedra', it: 'Patrimonio in pietra' },
-  mirador: { es: 'Mirador del Valle', it: 'Mirador della Valle' },
+  catarata: { es: 'Catarata / Agua', qu: 'Paqcha / Yaku' },
+  plaza: { es: 'Plaza Central', qu: 'Hatun Pampa' },
+  patrimonio: { es: 'Patrimonio en piedra', qu: 'Ñawpaq Rumi Wasi' },
+  mirador: { es: 'Mirador del Valle', qu: 'Qichwa Qhawana' },
 };
 
 export const SEASON_LABELS: Readonly<Record<SeasonWindow, LocalizedText>> = {
-  seco: { es: 'Época seca (May–Oct)', it: 'Stagione secca (Mag–Ott)' },
-  lluvias: { es: 'Época de lluvias (Dic–Mar)', it: 'Stagione piogge (Dic–Mar)' },
-  'todo-el-anio': { es: 'Todo el año', it: 'Tutto l’anno' },
+  seco: { es: 'Época seca (May–Oct)', qu: 'Chaki pacha (May–Ukt)' },
+  lluvias: { es: 'Época de lluvias (Dic–Mar)', qu: 'Para pacha (Tis–Mar)' },
+  'todo-el-anio': { es: 'Todo el año', qu: 'Tukuy wata' },
 };
 
 export const CAUTION_LABELS: Readonly<Record<CautionLevel, LocalizedText>> = {
-  bajo: { es: 'Bajo', it: 'Basso' },
-  medio: { es: 'Medio', it: 'Medio' },
-  alto: { es: 'Alto (resbaloso / crecidas)', it: 'Alto (scivoloso / piene)' },
+  bajo: { es: 'Bajo', qu: 'Allillanmi' },
+  medio: { es: 'Medio', qu: 'Yuyaywan' },
+  alto: { es: 'Alto (resbaloso / crecidas)', qu: 'Hatun (lluchka / mayu huntay)' },
 };
 
 export const EVENT_KIND_LABELS: Readonly<Record<EventKind, LocalizedText>> = {
-  fiesta: { es: 'Fiesta', it: 'Festa' },
-  faena: { es: 'Faena comunal', it: 'Faena comunitaria' },
-  cosecha: { es: 'Cosecha', it: 'Raccolto' },
-  siembra: { es: 'Siembra', it: 'Semina' },
+  fiesta: { es: 'Fiesta', qu: 'Raymi' },
+  faena: { es: 'Faena comunal', qu: 'Minka / Faena' },
+  cosecha: { es: 'Cosecha', qu: 'Aymuray' },
+  siembra: { es: 'Siembra', qu: 'Tarpuy' },
 };
 
 export const MONTH_LABELS: Readonly<Record<MonthNumber, LocalizedText>> = {
-  1: { es: 'Enero', it: 'Gennaio' },
-  2: { es: 'Febrero', it: 'Febbraio' },
-  3: { es: 'Marzo', it: 'Marzo' },
-  4: { es: 'Abril', it: 'Aprile' },
-  5: { es: 'Mayo', it: 'Maggio' },
-  6: { es: 'Junio', it: 'Giugno' },
-  7: { es: 'Julio', it: 'Luglio' },
-  8: { es: 'Agosto', it: 'Agosto' },
-  9: { es: 'Septiembre', it: 'Settembre' },
-  10: { es: 'Octubre', it: 'Ottobre' },
-  11: { es: 'Noviembre', it: 'Novembre' },
-  12: { es: 'Diciembre', it: 'Dicembre' },
+  1: { es: 'Enero', qu: 'Kamay Killa' },
+  2: { es: 'Febrero', qu: 'Hatun Pukllay' },
+  3: { es: 'Marzo', qu: 'Pawqar Waray' },
+  4: { es: 'Abril', qu: 'Ayriway' },
+  5: { es: 'Mayo', qu: 'Aymuray' },
+  6: { es: 'Junio', qu: 'Inti Raymi' },
+  7: { es: 'Julio', qu: 'Anta Sitwa' },
+  8: { es: 'Agosto', qu: 'Yarqa Aspiy' },
+  9: { es: 'Septiembre', qu: 'Quya Raymi' },
+  10: { es: 'Octubre', qu: 'Tarpuy Killa' },
+  11: { es: 'Noviembre', qu: 'Aya Marqay' },
+  12: { es: 'Diciembre', qu: 'Qhapaq Raymi' },
 };

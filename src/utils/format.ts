@@ -6,7 +6,7 @@ export function formatShortDate(isoDate: string, locale: Locale): string {
   if (Number.isNaN(date.getTime())) {
     return isoDate;
   }
-  return new Intl.DateTimeFormat(locale === 'es' ? 'es-PE' : 'it-IT', {
+  return new Intl.DateTimeFormat(locale === 'qu' ? 'qu-PE' : 'es-PE', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',

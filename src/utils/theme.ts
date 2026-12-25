@@ -7,7 +7,7 @@ import type { PaletteColors, ThemePreset } from '../types/domain';
 export const THEME_PRESETS: readonly ThemePreset[] = [
   {
     id: 'arena-terracota',
-    name: { es: 'Arena & Terracota', it: 'Sabbia & Terracotta' },
+    name: { es: 'Arena & Terracota', qu: 'Aqu & Puka Allpa' },
     colors: {
       background: '#F6EFE6',
       surface: '#E9DDD0',
@@ -18,7 +18,7 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
   },
   {
     id: 'studio-minimal',
-    name: { es: 'Blanco Estudio (Apple)', it: 'Studio Minimal (Apple)' },
+    name: { es: 'Blanco Estudio (Apple)', qu: 'Yuraq Chuya' },
     colors: {
       background: '#F5F5F7',
       surface: '#FFFFFF',
@@ -29,7 +29,7 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
   },
   {
     id: 'midnight-royal',
-    name: { es: 'Azul Noche (Stripe)', it: 'Blu Notte (Stripe)' },
+    name: { es: 'Azul Noche (Stripe)', qu: 'Tuta Anqas' },
     colors: {
       background: '#0F172A',
       surface: '#1E293B',
@@ -40,7 +40,7 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
   },
   {
     id: 'sunset-coral',
-    name: { es: 'Atardecer & Burdeos', it: 'Tramonto & Bordeaux' },
+    name: { es: 'Atardecer & Burdeos', qu: 'Inti Yaykuy' },
     colors: {
       background: '#FCEEE6',
       surface: '#FFFBF8',
@@ -51,7 +51,7 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
   },
   {
     id: 'nordic-mist',
-    name: { es: 'Bruma Nórdica', it: 'Brezza Nordica' },
+    name: { es: 'Bruma Nórdica', qu: 'Puyu Qasa' },
     colors: {
       background: '#E8F0EE',
       surface: '#FFFFFF',
@@ -62,7 +62,7 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
   },
   {
     id: 'espresso-gold',
-    name: { es: 'Espresso & Oro', it: 'Espresso & Oro' },
+    name: { es: 'Espresso & Oro', qu: 'Chumpi & Quri' },
     colors: {
       background: '#1C1613',
       surface: '#2A211C',

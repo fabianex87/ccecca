@@ -29,9 +29,9 @@ function matchesStory(story: Story, state: AppState): boolean {
 
   const haystack = [
     story.title.es,
-    story.title.it,
+    story.title.qu,
     story.body.es,
-    story.body.it,
+    story.body.qu,
     story.narrator,
     story.period ?? '',
     story.quechuaQuote?.text ?? '',

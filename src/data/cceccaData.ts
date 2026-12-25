@@ -12,11 +12,11 @@ export const QUECHUA_TERMS: readonly QuechuaTerm[] = [
     pronunciation: 'ya-ku',
     meaning: {
       es: 'Agua (fuente de vida y riego)',
-      it: 'Acqua (fonte di vita e irrigazione)',
+      qu: 'Kawsay quq yaku, chakrakuna qarpakuq',
     },
     context: {
       es: 'En la sierra ayacuchana el agua no es solo un recurso: se respeta y se cuida colectivamente en acequias y cataratas.',
-      it: 'Nella sierra di Ayacucho l’acqua non è solo una risorsa: si rispetta e si custodisce insieme tra canali e cascate.',
+      qu: 'Ayakuchu urqukunapiqa yakuqa kawsaymi: llapa ayllum yarqakunata, paqchakunatapas kuyakuywan waqaychan.',
     },
   },
   {
@@ -25,11 +25,11 @@ export const QUECHUA_TERMS: readonly QuechuaTerm[] = [
     pronunciation: 'ai-ni',
     meaning: {
       es: 'Reciprocidad: hoy por ti, mañana por mí',
-      it: 'Reciprocità: oggi per te, domani per me',
+      qu: 'Yanapanakuy: kunan qampaq, paqarin ñuqapaq',
     },
     context: {
       es: 'Principio andino de ayuda mutua entre familias en cosechas, techados y momentos importantes.',
-      it: 'Principio andino di aiuto reciproco tra famiglie nei raccolti, nella costruzione e nei momenti chiave.',
+      qu: 'Ayllukuna ukupi yanapanakuy: aymuraypi, wasi qataypi, llapa hatun llamkaykunapipas.',
     },
   },
   {
@@ -38,11 +38,11 @@ export const QUECHUA_TERMS: readonly QuechuaTerm[] = [
     pronunciation: 'min-ka',
     meaning: {
       es: 'Trabajo comunitario en favor del pueblo',
-      it: 'Lavoro comunitario a beneficio del paese',
+      qu: 'Llaqtapa allinninpaq llapanpa llamkaynin',
     },
     context: {
       es: 'Junto a las faenas, permite mantener caminos, acequias, la plaza y espacios comunes.',
-      it: 'Insieme alle faenas, permette di curare sentieri, canali d’acqua, la piazza e gli spazi comuni.',
+      qu: 'Minkawanmi allichanchik ñankunata, yarqakunata, Hatun Pampatapas llaqtanchik chuya kananpaq.',
     },
   },
   {
@@ -51,11 +51,11 @@ export const QUECHUA_TERMS: readonly QuechuaTerm[] = [
     pronunciation: 'yar-qa as-pi',
     meaning: {
       es: 'Limpieza de acequias / Fiesta del Agua',
-      it: 'Pulizia dei canali / Festa dell’Acqua',
+      qu: 'Yarqa pichay / Yaku Raymi',
     },
     context: {
       es: 'Tradición emblemática de Ayacucho donde la comunidad limpia los canales de agua entre música, flores y agradecimiento.',
-      it: 'Tradizione emblematica di Ayacucho in cui la comunità pulisce i canali irrigui tra musica, fiori e gratitudine.',
+      qu: 'Ayakuchupa hatun kawsaynin: takiwan, waytakunawan, arpa violinwan yakuta yupaychaspa yarqakunata pichanku.',
     },
   },
   {
@@ -64,11 +64,11 @@ export const QUECHUA_TERMS: readonly QuechuaTerm[] = [
     pronunciation: 'a-pu',
     meaning: {
       es: 'Montaña protectora / espíritu de los cerros',
-      it: 'Montagna protettrice / spirito delle vette',
+      qu: 'Waqaychaq hatun urqu / llaqta michiq',
     },
     context: {
       es: 'Los cerros que rodean el valle guardan las nacientes de agua y orientan la geografía sagrada local.',
-      it: 'Le montagne che circondano la valle custodiscono le sorgenti d’acqua e orientano la geografia locale.',
+      qu: 'Qichwanchikta muyuriq hatun urqukunam yaku pukyu waqaychaqkuna, llaqtanchikta qawariqkuna.',
     },
   },
   {
@@ -77,11 +77,11 @@ export const QUECHUA_TERMS: readonly QuechuaTerm[] = [
     pronunciation: 'kau-sai',
     meaning: {
       es: 'Vida, vivir en armonía, sustento',
-      it: 'Vita, vivere in armonia, sostentamento',
+      qu: 'Allin kawsay, ayllu huñunakuy, mikuy',
     },
     context: {
       es: 'Resume el buen vivir andino: comunidad unida, tierra fértil y memoria viva.',
-      it: 'Riassume il buon vivere andino: comunità unita, terra fertile e memoria viva.',
+      qu: 'Allin kawsayninchikta rikuchin: huk sunqulla ayllu, ruruq allpa, mana qunqasqa yuyaypas.',
     },
   },
 ];
@@ -92,13 +92,13 @@ export const STORIES: readonly Story[] = [
     category: 'fiestas',
     title: {
       es: 'Fiesta de Negritos',
-      it: 'Fiesta de Negritos',
+      qu: 'Negritos Raymi',
     },
     narrator: 'Tradición navideña de Ccecca',
     period: 'Diciembre – Enero',
     body: {
       es: 'Una de las celebraciones más queridas del pueblo: comparsas con vestimenta tradicional, zapateo rítmico, música alegre y devoción comunitaria que llenan las calles y la plaza de Ccecca.',
-      it: 'Una delle celebrazioni più amate del paese: gruppi in costume tradizionale, zapateo ritmato, musica festosa e devozione comunitaria che animano le strade e la piazza di Ccecca.',
+      qu: 'Ccecca llaqtapa ancha kuyasqa rayminmi: sumaq pachawan, kallpasapa tusuyninwan, kusikuy takiwan Hatun Pampata, ñankunatapas huntachinku.',
     },
   },
   {
@@ -106,13 +106,13 @@ export const STORIES: readonly Story[] = [
     category: 'fiestas',
     title: {
       es: 'Bajada de Reyes',
-      it: 'Bajada de Reyes',
+      qu: 'Bajada de Reyes Raymi',
     },
     narrator: 'Familias y comunidad de Ccecca',
     period: 'Enero',
     body: {
       es: 'Cada inicio de enero el pueblo se reúne para la Bajada de Reyes, despidiendo la Navidad andina con cantos, adoraciones, compartires familiares y el encuentro de vecinos y visitantes en la plaza.',
-      it: 'Ogni inizio gennaio il paese si ritrova per la Bajada de Reyes, salutando il Natale andino con canti, momenti di devozione, cibo condiviso e l’incontro delle famiglie in piazza.',
+      qu: 'Sapa Kamay Killam llapa ayllukuna Hatun Pampapi huñunakunku takikunawan, mikuy aypunakuywan, llaqtamasikunawan kusikuspa raymichakunku.',
     },
   },
   {
@@ -120,7 +120,7 @@ export const STORIES: readonly Story[] = [
     category: 'danzas',
     title: {
       es: 'Pastores y Hualyas (Huaylias)',
-      it: 'Pastores e Hualyas (Huaylias)',
+      qu: 'Pastores, Wayliyakunapas (Hualyas)',
     },
     narrator: 'Danzas tradicionales del Valle del Sondondo',
     period: 'Diciembre – Enero',
@@ -128,12 +128,12 @@ export const STORIES: readonly Story[] = [
       text: 'Wayliya, takiywan tusuywan.',
       translation: {
         es: 'Huaylia: celebración con canto y danza.',
-        it: 'Huaylia: festa di canto e danza.',
+        qu: 'Wayliyaqa takiwan tusuywan kusikuy raymim.',
       },
     },
     body: {
       es: 'Danzas y cantos llenos de color, pañuelos, sonajas y pasos sincronizados en honor al Niño, donde jóvenes y mayores mantienen viva la identidad musical del sur de Ayacucho.',
-      it: 'Danze e canti pieni di colore, fazzoletti, sonagli e passi sincronizzati, in cui giovani e anziani custodiscono viva l’identità musicale del sud di Ayacucho.',
+      qu: 'Sumaq llimpi pachawan, pañuelokunawan, chilin-chilinwan sipaskuna, waynakuna, machukunapas takispa tususpa Ayakuchupa kawsayninta kawsachinku.',
     },
   },
   {
@@ -141,7 +141,7 @@ export const STORIES: readonly Story[] = [
     category: 'fiestas',
     title: {
       es: 'Carnavales con Yunza',
-      it: 'Carnevale con Yunza',
+      qu: 'Hatun Pukllay Yunzawan',
     },
     narrator: 'Alegría comunitaria de Ccecca',
     period: 'Febrero',
@@ -149,12 +149,12 @@ export const STORIES: readonly Story[] = [
       text: 'Pukllay killa, kusikuy killa.',
       translation: {
         es: 'Mes de carnaval, mes de alegría compartida.',
-        it: 'Mese del carnevale, mese di gioia condivisa.',
+        qu: 'Pukllay killaqa llapa ayllupa kusikuy killanmi.',
       },
     },
     body: {
       es: 'Alrededor del árbol adornado con frutas, serpentinas y regalos (la Yunza), las parejas bailan en ronda mientras se turnan para dar el corte hasta derribarlo, eligiendo así a los padrinos del próximo año.',
-      it: 'Intorno all’albero decorato con frutta, stelle filanti e regali (la Yunza), le coppie ballano in cerchio dandosi il turno con l’ascia fino a farlo cadere, scegliendo così i padrini dell’anno successivo.',
+      qu: 'Rurukunawan, waytakunawan, regalokunawan allichasqa sacha (Yunza) muyuriqpi tususpa kuchunku urmachinankama, qatiq watapaq padrinokunata akllanankupaq.',
     },
   },
   {
@@ -162,13 +162,13 @@ export const STORIES: readonly Story[] = [
     category: 'fiestas',
     title: {
       es: 'El Pipolo',
-      it: 'Il Pipolo',
+      qu: 'Pipolo Raymi',
     },
     narrator: 'Costumbre propia de Ccecca',
     period: 'Temporada festiva',
     body: {
       es: 'Expresión festiva entrañable de Ccecca que forma parte del calendario alegre del pueblo, reuniendo humor, picardía, música y participación de grandes y chicos.',
-      it: 'Espressione festosa tipica di Ccecca che arricchisce il calendario del paese, unendo ironia, musica e partecipazione di grandi e piccoli.',
+      qu: 'Ccecca llaqtanchikpa kikin kusikuy kawsayninmi: asikuywan, takiwan, warmakunawan, hatun runakunawan llaqtapi kusirichin.',
     },
   },
   {
@@ -176,7 +176,7 @@ export const STORIES: readonly Story[] = [
     category: 'danzas',
     title: {
       es: 'Danzantes de Tijeras (Danzaq)',
-      it: 'Danzantes de Tijeras (Danzaq)',
+      qu: 'Danzaq (Tijeras Tusuqkuna)',
     },
     narrator: 'Patrimonio vivo de Ayacucho',
     period: 'Fiestas patronales y del Agua',
@@ -184,12 +184,12 @@ export const STORIES: readonly Story[] = [
       text: 'Arpawan violinwan, apukunapaq tusuy.',
       translation: {
         es: 'Con arpa y violín, danza ofrecida a los Apus.',
-        it: 'Con arpa e violino, danza dedicata agli Apus.',
+        qu: 'Arpa violinpa waqayninwan Apukunapaq tusuymi.',
       },
     },
     body: {
       es: 'Al compás del arpa y el violín, los danzantes hacen sonar sus tijeras de metal con acrobacias y destreza asombrosa, honrando a los cerros tutelares y al agua en las grandes fiestas de la comunidad.',
-      it: 'Al ritmo di arpa e violino, i danzatori fanno risuonare le loro forbici metalliche con acrobazie e maestria straordinaria, onorando le montagne e l’acqua nelle grandi feste della comunità.',
+      qu: 'Arpapa violinpa takiy waqayninwan danzaqkunaqa qillay tijerankuta waqachispa hatun pawariykunawan Apukunata, yakutapas yupaychanku.',
     },
   },
   {
@@ -197,7 +197,7 @@ export const STORIES: readonly Story[] = [
     category: 'agua',
     title: {
       es: 'El sonido del agua que baja por las cataratas',
-      it: 'Il suono dell’acqua che scende dalle cascate',
+      qu: 'Paqchakunamanta uraykamuq yakupa qapariynin',
     },
     narrator: 'Memoria de los mayores',
     period: 'Tradición oral',
@@ -205,12 +205,12 @@ export const STORIES: readonly Story[] = [
       text: 'Yakuqa kawsaymi.',
       translation: {
         es: 'El agua es vida.',
-        it: 'L’acqua è vita.',
+        qu: 'Yakuqa llapa kawsaypa mamallanchikmi.',
       },
     },
     body: {
       es: 'Cuando llegan las lluvias, las caídas de agua crecen y se escuchan desde lejos. Los mayores siempre enseñan por dónde cruzar y cómo cuidar el cauce limpio que riega las chacras del pueblo.',
-      it: 'Quando arrivano le piogge, le cascate crescono e si sentono da lontano. Gli anziani insegnano sempre dove attraversare e come mantenere pulito il corso d’acqua che irriga i campi del paese.',
+      qu: 'Para pacha chayamuptinmi paqchakunaqa hatunyaspa karumanta uyarikun. Machukunam yachachinku mayninta chimpana, imayna yakuta chuyata waqaychana chakrakuna qarpanapaq.',
     },
   },
   {
@@ -218,7 +218,7 @@ export const STORIES: readonly Story[] = [
     category: 'costumbres',
     title: {
       es: 'Las faenas del pueblo y el trabajo en Ayni',
-      it: 'Le faenas del paese e il lavoro in Ayni',
+      qu: 'Llaqtapa minkankuna, Aynipi llamkaypas',
     },
     narrator: 'Comunidad de Ccecca',
     period: 'Costumbre viva',
@@ -226,12 +226,12 @@ export const STORIES: readonly Story[] = [
       text: 'Huk umallawan, huk sunqullawan.',
       translation: {
         es: 'Con una sola mente y un solo corazón.',
-        it: 'Con una sola mente e un solo cuore.',
+        qu: 'Huk umallawan, huk sunqullawan llamkasunchik.',
       },
     },
     body: {
       es: 'Antes de cada fiesta o al terminar las lluvias, todos se reúnen con herramientas para arreglar los caminos, limpiar acequias y cuidar la plaza. Al final se comparte comida caliente y chicha.',
-      it: 'Prima di ogni festa o al termine delle piogge, tutti si ritrovano con gli attrezzi per sistemare i sentieri, pulire i canali e curare la piazza. Alla fine si condivide cibo caldo e chicha.',
+      qu: 'Raymi ñawpaqta utaq para tukuptinnam llapa runakuna llamkanankunawan huñunakunku ñankunata, yarqakunata, Hatun Pampatapas allichanankupaq. Tukuypiqa quñi mikuyta, aqatapas aypunakunku.',
     },
   },
   {
@@ -239,13 +239,13 @@ export const STORIES: readonly Story[] = [
     category: 'gastronomia',
     title: {
       es: 'Fogón de leña: mote, queso fresco y sopas de altura',
-      it: 'Fuoco a legna: mote, formaggio fresco e zuppe d’alta quota',
+      qu: 'Qunchapi mikuy: muti, kisu, quñi lawakunapas',
     },
     narrator: 'Cocina de las abuelas',
     period: 'Sabores del valle',
     body: {
       es: 'El aroma del fogón temprano, el mote recién hervido, los quesos del valle, las papas nativas y las hierbas aromáticas de la sierra son el corazón de cada reunión familiar en Ccecca.',
-      it: 'Il profumo della legna al mattino, il mote appena cotto, i formaggi della valle, le patate native e le erbe aromatiche andine sono il cuore di ogni incontro in famiglia a Ccecca.',
+      qu: 'Tutamanta qunchapa qapaynin, chayraq chayasqa muti, qichwa kisu, allpa papakuna, miski qura-qurakunapas Ccecca ayllukunapa huñunakuyninpa sunqunmi.',
     },
   },
 ];
@@ -254,10 +254,10 @@ export const PLACES: readonly Place[] = [
   {
     id: 'place-plaza',
     category: 'plaza',
-    location: 'Plaza Central · Ccecca',
+    location: 'Hatun Pampa · Ccecca',
     name: {
       es: 'Plaza Central de Ccecca',
-      it: 'Piazza Centrale di Ccecca',
+      qu: 'Cceccapa Hatun Pampan',
     },
     quechuaName: 'Hatun Pampa',
     imageUrl: '/images/ccecca-plaza.jpg',
@@ -265,20 +265,20 @@ export const PLACES: readonly Place[] = [
     caution: 'bajo',
     description: {
       es: 'Corazón de la vida social, reuniones y celebraciones del pueblo, rodeada por jardines de piedra, árboles altos y el campanario histórico al fondo.',
-      it: 'Cuore della vita sociale, degli incontri e delle feste del paese, circondata da aiuole in pietra, alberi alti e il campanile storico sullo sfondo.',
+      qu: 'Llaqtanchikpa sunqunmi: kaypim ayllukuna huñunakunku, raymichakunku; rumi muyurisqa waytakunawan, hatun sachakunawan, ñawpaq kampanaryuwan.',
     },
     careNotes: {
       es: 'Espacio de encuentro para todas las generaciones: cuidar los jardines, bancos y mantener limpia la plaza.',
-      it: 'Spazio di ritrovo per tutte le generazioni: prendersi cura dei giardini, delle panchine e mantenere pulita la piazza.',
+      qu: 'Llapa miraykunapa huñunakunan chiqanmi: waytakunata, tiyanakunata kuyay, Hatun Pampatapas chuyata waqaychay.',
     },
   },
   {
     id: 'place-panoramica',
     category: 'mirador',
-    location: 'Vista panorámica · Valle del Sondondo',
+    location: 'Sondondo Qichwa · Ccecca',
     name: {
       es: 'Ccecca y las vistas al Valle del Sondondo',
-      it: 'Ccecca e i panorami sulla Valle del Sondondo',
+      qu: 'Cceccamanta Sondondo Qichwa qawana',
     },
     quechuaName: 'Qhawana',
     imageUrl: '/images/ccecca-panoramica.jpg',
@@ -286,20 +286,20 @@ export const PLACES: readonly Place[] = [
     caution: 'bajo',
     description: {
       es: 'Techos de teja, chacras fértiles y laderas verdes que miran hacia las quebradas profundas y los andenes del Valle del Sondondo.',
-      it: 'Tetti in tegole, campi fertili e pendii verdi che si affacciano sulle vallate profonde e i terrazzamenti del Sondondo.',
+      qu: 'Tiha wasikuna, ruruq chakrakuna, qumir qichwakuna; kaymanta qawakun Sondondo Qichwapa pata-patankuna, wayqunkunapas.',
     },
     careNotes: {
       es: 'Ideal al amanecer o al atardecer; llevar abrigo por el viento de altura y agua para la caminata.',
-      it: 'Ideale all’alba o al tramonto; portare una giacca per il vento d’alta quota e acqua per la camminata.',
+      qu: 'Achikyaypi utaq inti yaykuypi ancha sumaqmi; wayrapaq quñi pachata, purinapaq yakutapas apay.',
     },
   },
   {
     id: 'place-arco',
     category: 'patrimonio',
-    location: 'Portada histórica · Ccecca',
+    location: 'Rumi Punku · Ccecca',
     name: {
       es: 'Arco de piedra y muralla del templo',
-      it: 'Arco in pietra e mura storiche della chiesa',
+      qu: 'Rumi Punku, ñawpaq pirqapas',
     },
     quechuaName: 'Rumi Punku',
     imageUrl: '/images/ccecca-arco.jpg',
@@ -307,20 +307,20 @@ export const PLACES: readonly Place[] = [
     caution: 'bajo',
     description: {
       es: 'Portada tallada en piedra tradicional que marca la entrada al conjunto histórico y conecta la plaza con el antiguo campanario.',
-      it: 'Portale scolpito in pietra tradizionale che segna l’ingresso al complesso storico e collega la piazza all’antico campanile.',
+      qu: 'Ñawpaq taytakunapa chiqusqan rumi punkum, Hatun Pampata ñawpaq kampanaryuwan tinkuchiq.',
     },
     careNotes: {
       es: 'Patrimonio histórico de la comunidad: admirar y fotografiar con respeto sin alterar las piedras antiguas.',
-      it: 'Patrimonio storico della comunità: ammirare e fotografare con rispetto senza alterare le pietre antiche.',
+      qu: 'Ayllunchikpa ñawpaq chaskinmi: kuyakuywan qaway, ama ñawpaq rumikunata waqllichiychu.',
     },
   },
   {
     id: 'place-campanario',
     category: 'patrimonio',
-    location: 'Campanario histórico · Ccecca',
+    location: 'Kampanaryu · Ccecca',
     name: {
       es: 'Campanario de piedra y escalinata exterior',
-      it: 'Campanile in pietra con scalinata esterna',
+      qu: 'Rumi Kampanaryu, qispinanpas',
     },
     quechuaName: 'Rumi Torre',
     imageUrl: '/images/ccecca-campanario.jpg',
@@ -328,20 +328,20 @@ export const PLACES: readonly Place[] = [
     caution: 'bajo',
     description: {
       es: 'Testigo silencioso de generaciones, llamadas a faena, fiestas patronales y encuentros comunitarios en lo alto de Lucanas.',
-      it: 'Testimone silenzioso di generazioni, richiami alle faenas, feste patronali e incontri comunitari nel cuore di Lucanas.',
+      qu: 'Ñawpaq pachakunamanta qawaq rumi torrem; kaymantam minkapaq, raymikunapaq, ayllu huñunakuypaqpas waqyakun.',
     },
     careNotes: {
       es: 'Conservar el entorno limpio y evitar trepar por los muros antiguos de piedra.',
-      it: 'Mantenere pulito lo spazio circostante ed evitare di arrampicarsi sugli antichi muri in pietra.',
+      qu: 'Muyuriqninta chuyata waqaychay, ama ñawpaq rumi pirqakunaman siqaychu.',
     },
   },
   {
     id: 'place-cataratas',
     category: 'catarata',
-    location: 'Cataratas · Ccecca',
+    location: 'Paqchakuna · Ccecca',
     name: {
       es: 'Cataratas y cursos de agua de Ccecca',
-      it: 'Cascate e corsi d’acqua di Ccecca',
+      qu: 'Cceccapa Paqchankuna, yakunpas',
     },
     quechuaName: 'Paqcha / Yaku',
     imageUrl: '/images/catarata-ccecca.jpg',
@@ -349,11 +349,11 @@ export const PLACES: readonly Place[] = [
     caution: 'alto',
     description: {
       es: 'Caídas de agua naturales que alimentan el paisaje y la vida agrícola del pueblo. En época de lluvias aumentan notablemente su caudal.',
-      it: 'Cascate naturali che alimentano il paesaggio e la vita agricola del paese. Nella stagione delle piogge la portata aumenta sensibilmente.',
+      qu: 'Urqumanta uraykamuq chuya paqchakunam chakrakunata kawsachin. Para pachapiqa yakuqa anchata miran.',
     },
     careNotes: {
       es: 'Respetar siempre la limpieza del agua, caminar con calzado firme y extremar cuidado en los tramos húmedos o resbalosos.',
-      it: 'Rispettare sempre la pulizia dell’acqua, camminare con scarpe adatte e prestare massima attenzione nei tratti umidi o scivolosi.',
+      qu: 'Yakuta ama qachachaychu, allin sapatuwan puriy, lluchka rumikunapiqa allin yuyaywan taktakuspa puriy.',
     },
   },
 ];
@@ -365,12 +365,12 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     kind: 'fiesta',
     name: {
       es: 'Bajada de Reyes, Negritos y Pastores y Hualyas',
-      it: 'Bajada de Reyes, Negritos e Pastores y Hualyas',
+      qu: 'Bajada de Reyes, Negritos, Wayliyakunapas',
     },
     quechuaName: 'Wayliya',
     description: {
       es: 'El año comienza en Ccecca con la Bajada de Reyes, comparsas de Negritos, cantos de Pastores y Hualyas y el encuentro de las familias en la plaza.',
-      it: 'L’anno inizia a Ccecca con la Bajada de Reyes, le danze dei Negritos, i canti di Pastores y Hualyas e il ritrovo delle famiglie in piazza.',
+      qu: 'Musuq wataqa qallarin Bajada de Reyeswan, Negritos tusuywan, Pastores y Hualyas takiwan llapa ayllukuna Hatun Pampapi huñunakuspa.',
     },
   },
   {
@@ -379,12 +379,12 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     kind: 'fiesta',
     name: {
       es: 'Carnavales con Yunza y Pipolo',
-      it: 'Carnevale con Yunza e Pipolo',
+      qu: 'Hatun Pukllay: Yunza, Pipolopas',
     },
     quechuaName: 'Pukllay',
     description: {
       es: 'Tiempo de verdor en el valle: bailes alrededor de la Yunza, el tradicional Pipolo, serpentinas, música andina y alegría compartida.',
-      it: 'Periodo di verde intenso nella valle: danze attorno alla Yunza, il tradizionale Pipolo, stelle filanti, musica andina e gioia condivisa.',
+      qu: 'Qichwa qumiryaptinmi Yunza muyuriqpi tusunku, Pipolo pukllaywan, waytakunawan, kusikuy takiwan.',
     },
   },
   {
@@ -393,12 +393,12 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     kind: 'cosecha',
     name: {
       es: 'Cosecha de maíz, papa y granos andinos',
-      it: 'Raccolto di mais, patate e cereali andini',
+      qu: 'Aymuray: sara, papa, kawsaykuna huñuy',
     },
     quechuaName: 'Aymuray',
     description: {
       es: 'Meses de cosecha colectiva en ayni y preparación de alimentos conservados para el resto del año.',
-      it: 'Mesi di raccolto collettivo in ayni e preparazione delle scorte alimentari per il resto dell’anno.',
+      qu: 'Aynipi sara, papa huñuy killakunam, tukuy watapaq mikuykunata waqaychanapaq.',
     },
   },
   {
@@ -407,12 +407,12 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     kind: 'faena',
     name: {
       es: 'Yarqa Aspiy (Fiesta del Agua) y Danzantes de Tijeras',
-      it: 'Yarqa Aspiy (Festa dell’Acqua) e Danzantes de Tijeras',
+      qu: 'Yarqa Aspiy (Yaku Raymi), Danzaqkunapas',
     },
     quechuaName: 'Yarqa Aspiy',
     description: {
       es: 'Faena comunitaria para limpiar las acequias y agradecer al agua, acompañada de arpa, violín y el arte de los Danzantes de Tijeras.',
-      it: 'Faena comunitaria per pulire i canali e ringraziare l’acqua, accompagnata da arpa, violino e dall’arte dei Danzantes de Tijeras.',
+      qu: 'Yarqakunata pichaspa yakuta yupaychanku minka llamkaypi, arpa violinwan, Danzaqkunapa hatun tusuyninwan.',
     },
   },
   {
@@ -421,12 +421,12 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     kind: 'siembra',
     name: {
       es: 'Inicio de la siembra y preparación de chacras',
-      it: 'Inizio della semina e preparazione dei campi',
+      qu: 'Tarpuy qallariy, chakrakuna allichay',
     },
     quechuaName: 'Tarpuy',
     description: {
       es: 'La tierra se prepara con trabajo compartido esperando las primeras lluvias que renuevan el valle.',
-      it: 'La terra si prepara con il lavoro condiviso in attesa delle prime piogge che rinnovano la valle.',
+      qu: 'Ayllukuna yanapanakuspa allpata allichanku ñawpaq parakunata suyaspa musuq kawsay tarpunankupaq.',
     },
   },
   {
@@ -435,12 +435,12 @@ export const CALENDAR_EVENTS: readonly CalendarEvent[] = [
     kind: 'fiesta',
     name: {
       es: 'Fiesta de Negritos, Pastores y Hualyas',
-      it: 'Fiesta de Negritos, Pastores e Hualyas',
+      qu: 'Negritos Raymi, Pastores, Wayliyakunapas',
     },
-    quechuaName: 'Hatun Raymi',
+    quechuaName: 'Qhapaq Raymi',
     description: {
       es: 'Noches de música, zapateo, trajes tradicionales y villancicos andinos que abren el ciclo festivo hasta enero.',
-      it: 'Serate di musica, zapateo, abiti tradizionali e canti andini che aprono il ciclo delle feste fino a gennaio.',
+      qu: 'Tuta takiwan, kallpasapa tusuywan, sumaq pachawan raymikuna qallarin Kamay Killakama.',
     },
   },
 ];

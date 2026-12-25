@@ -83,21 +83,21 @@ export function createHeader(store: Store<AppState>): Component<AppState> {
 
     const esButton = el('button', {
       className: `lang-switch__btn ${locale === 'es' ? 'is-active' : ''}`,
-      attrs: { type: 'button', 'aria-pressed': String(locale === 'es') },
+      attrs: { type: 'button', title: 'Español', 'aria-pressed': String(locale === 'es') },
       text: 'ES',
     });
     esButton.addEventListener('click', () => setLocale('es'));
 
-    const itButton = el('button', {
-      className: `lang-switch__btn ${locale === 'it' ? 'is-active' : ''}`,
-      attrs: { type: 'button', 'aria-pressed': String(locale === 'it') },
-      text: 'IT',
+    const quButton = el('button', {
+      className: `lang-switch__btn ${locale === 'qu' ? 'is-active' : ''}`,
+      attrs: { type: 'button', title: 'Quechua (Runasimi)', 'aria-pressed': String(locale === 'qu') },
+      text: 'QU',
     });
-    itButton.addEventListener('click', () => setLocale('it'));
+    quButton.addEventListener('click', () => setLocale('qu'));
 
     const langSwitch = el('div', { className: 'lang-switch', attrs: { role: 'group' } }, [
       esButton,
-      itButton,
+      quButton,
     ]);
 
     const tools = el('div', { className: 'header-tools' }, [themeBtn, langSwitch]);
