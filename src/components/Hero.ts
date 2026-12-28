@@ -20,7 +20,7 @@ const COVER_CHAPTERS: readonly CoverChapter[] = [
 ];
 
 export function createHero(store: Store<AppState>): Component<AppState> {
-  const section = el('section', { className: 'cover-view', id: 'inicio' });
+  const section = el('section', { className: 'page-view cover-view', id: 'inicio' });
   let lastLocale: Locale | null = null;
 
   const openPage = (pageId: PageId): void => {
@@ -46,7 +46,7 @@ export function createHero(store: Store<AppState>): Component<AppState> {
     });
 
     const secondaryCta = el('a', {
-      className: 'ed-btn ed-btn--outline-light',
+      className: 'ed-btn ed-btn--outline',
       attrs: { href: '#calendario' },
       text: t(locale, 'heroSecondaryCta'),
     });
@@ -74,25 +74,27 @@ export function createHero(store: Store<AppState>): Component<AppState> {
       })
     );
 
-    const backdrop = el('div', { className: 'cover-view__media', attrs: { 'aria-hidden': 'true' } }, [
-      el('img', {
-        className: 'cover-view__img',
-        attrs: { src: '/images/hero-ccecca.jpg', alt: '', loading: 'eager' },
-      }),
-      el('div', { className: 'cover-view__scrim' }),
-    ]);
-
-    const content = el('div', { className: 'container cover-view__inner' }, [
-      el('div', { className: 'cover-view__copy' }, [
-        el('p', { className: 'cover-view__kicker', text: t(locale, 'heroKicker') }),
-        el('h1', { className: 'cover-view__title', text: t(locale, 'heroTitle') }),
-        el('p', { className: 'cover-view__lead', text: t(locale, 'heroLead') }),
-        el('div', { className: 'cover-view__actions' }, [primaryCta, secondaryCta]),
+    const coverHero = el('div', { className: 'cover-spread' }, [
+      el('div', { className: 'cover-spread__copy' }, [
+        el('p', { className: 'page-head__kicker', text: t(locale, 'heroKicker') }),
+        el('h1', { className: 'cover-spread__title', text: t(locale, 'heroTitle') }),
+        el('p', { className: 'cover-spread__lead', text: t(locale, 'heroLead') }),
+        el('div', { className: 'cover-spread__actions' }, [primaryCta, secondaryCta]),
       ]),
-      chapterStrip,
+      el('figure', { className: 'cover-spread__figure' }, [
+        el('img', {
+          className: 'cover-spread__img',
+          attrs: {
+            src: '/images/hero-ccecca.jpg',
+            alt: 'Valle del Sondondo, Ccecca, Ayacucho',
+            loading: 'eager',
+          },
+        }),
+      ]),
     ]);
 
-    mountChildren(section, [backdrop, content]);
+    const content = el('div', { className: 'container' }, [coverHero, chapterStrip]);
+    mountChildren(section, [content]);
   }
 
   return { element: section, update };

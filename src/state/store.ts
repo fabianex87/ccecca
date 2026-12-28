@@ -1,3 +1,4 @@
+import { ENABLE_THEME_PANEL_TOOL } from '../devtools/paletteSwapper/config';
 import type { AppState, CommunitySubmission, Locale, PaletteColors, StoryCategory } from '../types/domain';
 import { parsePageFromHash } from '../utils/router';
 import { DEFAULT_PRESET, isPaletteColors, THEME_PRESETS } from '../utils/theme';
@@ -102,6 +103,10 @@ export class Store<S> {
 }
 
 function loadSavedTheme(): { palette: PaletteColors; activePresetId: string } {
+  if (!ENABLE_THEME_PANEL_TOOL) {
+    return { palette: DEFAULT_PRESET.colors, activePresetId: DEFAULT_PRESET.id };
+  }
+
   try {
     const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (!raw) {

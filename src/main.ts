@@ -9,6 +9,11 @@ import { createHero } from './components/Hero';
 import { createQuechuaGlossary } from './components/QuechuaGlossary';
 import { createStoriesSection } from './components/StoriesSection';
 import { createThemePanel } from './components/ThemePanel';
+import {
+  ENABLE_PALETTE_SWAPPER_TOOL,
+  ENABLE_THEME_PANEL_TOOL,
+} from './devtools/paletteSwapper/config';
+import { PaletteSwapperTool } from './devtools/paletteSwapper/PaletteSwapperTool';
 import { createAppStore } from './state/store';
 import type { AppState, PageId, PaletteColors } from './types/domain';
 import { el, requireElement } from './utils/dom';
@@ -20,7 +25,7 @@ function bootstrap(): void {
   const store = createAppStore();
 
   const header = createHeader(store);
-  const themePanel = createThemePanel(store);
+  const themePanel = ENABLE_THEME_PANEL_TOOL ? createThemePanel(store) : null;
   const footer = createFooter();
 
   const pages: Readonly<Record<PageId, Component<AppState>>> = {
@@ -33,7 +38,12 @@ function bootstrap(): void {
   };
 
   const main = el('main', { className: 'app-main' });
-  root.replaceChildren(header.element, themePanel.element, main, footer.element);
+  const rootNodes: HTMLElement[] = [header.element];
+  if (themePanel) {
+    rootNodes.push(themePanel.element);
+  }
+  rootNodes.push(main, footer.element);
+  root.replaceChildren(...rootNodes);
 
   let appliedPalette: PaletteColors | null = null;
   let mountedPage: PageId | null = null;
@@ -52,7 +62,7 @@ function bootstrap(): void {
     }
 
     header.update(state);
-    themePanel.update(state);
+    themePanel?.update(state);
     pages[state.activePage].update(state);
     footer.update(state);
   };
@@ -66,6 +76,11 @@ function bootstrap(): void {
 
   store.subscribe(renderAll);
   renderAll(store.getState());
+
+  if (ENABLE_PALETTE_SWAPPER_TOOL) {
+    const paletteSwapper = new PaletteSwapperTool({ store });
+    paletteSwapper.mount();
+  }
 }
 
 bootstrap();

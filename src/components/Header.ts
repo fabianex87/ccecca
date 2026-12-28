@@ -1,3 +1,4 @@
+import { ENABLE_THEME_PANEL_TOOL } from '../devtools/paletteSwapper/config';
 import { t, type TranslationKey } from '../i18n/translations';
 import type { Store } from '../state/store';
 import type { AppState, Locale, PageId } from '../types/domain';
@@ -56,8 +57,6 @@ export function createHeader(store: Store<AppState>): Component<AppState> {
     lastThemeOpen = state.isThemePanelOpen;
 
     const { locale, activePage, isThemePanelOpen } = state;
-
-    header.classList.toggle('site-header--overlay', activePage === 'inicio');
 
     const brand = el('a', { className: 'brand', attrs: { href: '#inicio' } }, [
       el('strong', { className: 'brand__name', text: t(locale, 'brandName') }),
@@ -122,7 +121,10 @@ export function createHeader(store: Store<AppState>): Component<AppState> {
       quButton,
     ]);
 
-    const tools = el('div', { className: 'header-tools' }, [themeBtn, langSwitch]);
+    const tools = el('div', { className: 'header-tools' }, [
+      ENABLE_THEME_PANEL_TOOL ? themeBtn : null,
+      langSwitch,
+    ]);
 
     const inner = el('div', { className: 'container site-header__inner' }, [
       brand,
