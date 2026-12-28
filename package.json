@@ -11,7 +11,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "palette-swapper": "file:../palette-swapper",
+    "palette-swapper": "github:fabianex87/palette-swapper",
     "typescript": "^5.5.4",
     "vite": "^4.5.5"
   }
