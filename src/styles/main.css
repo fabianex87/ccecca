@@ -104,6 +104,7 @@ a {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1631,6 +1632,7 @@ a {
    Responsive Breakpoints
    ========================================================= */
 @media (max-width: 1024px) {
+
   .page-head,
   .monograph-spread,
   .editorial-master-detail,
@@ -1666,23 +1668,82 @@ a {
     width: min(100% - 2rem, var(--max-width));
   }
 
+  .site-header--overlay {
+    background: rgba(12, 10, 9, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   .site-header__inner {
     flex-wrap: wrap;
-    padding: 0.8rem 0;
-    gap: 0.8rem;
+    align-items: center;
+    padding: 0.75rem 0 0.5rem;
+    gap: 0.55rem 0.75rem;
+    min-height: auto;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .brand__name {
+    font-size: 1.3rem;
+    letter-spacing: 0.14em;
+  }
+
+  .brand__subtitle {
+    display: none;
+  }
+
+  .header-tools {
+    flex-shrink: 0;
+    margin-left: auto;
+    gap: 0.65rem;
+  }
+
+  .ed-tool-btn {
+    padding: 0.28rem 0.5rem;
+    font-size: 0.68rem;
   }
 
   .site-nav {
     order: 3;
     width: 100%;
-    gap: 1rem;
+    gap: 1.15rem;
     overflow-x: auto;
-    padding-top: 0.5rem;
+    padding: 0.5rem 0 0.2rem;
     border-top: 1px solid var(--c-border);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav__link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.74rem;
   }
 
   .site-header--overlay .site-nav {
     border-top-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .cover-view {
+    padding-top: 9.25rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .cover-view__inner {
+    gap: 2.75rem;
+  }
+
+  .theme-panel {
+    top: 4.25rem;
+    right: 1rem;
   }
 
   .filmstrip {
