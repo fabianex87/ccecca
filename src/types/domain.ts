@@ -9,6 +9,15 @@
 
 export type Locale = 'es' | 'qu';
 
+/** Identificativi delle viste principali del sito multi-pagina (SPA). */
+export type PageId =
+  | 'inicio'
+  | 'lugares'
+  | 'costumbres'
+  | 'calendario'
+  | 'quechua'
+  | 'compartir';
+
 /** Testo tradotto obbligatoriamente sia in spagnolo (`es`) sia in quechua (`qu`). */
 export type LocalizedText = Readonly<Record<Locale, string>>;
 
@@ -96,6 +105,7 @@ export interface ThemePreset {
 /** Stato globale dell'applicazione gestito dal nostro store tipizzato. */
 export interface AppState {
   readonly locale: Locale;
+  readonly activePage: PageId;
   readonly palette: PaletteColors;
   readonly activePresetId: string;
   readonly isThemePanelOpen: boolean;

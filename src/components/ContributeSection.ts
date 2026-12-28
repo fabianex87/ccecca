@@ -19,117 +19,115 @@ const CATEGORIES: readonly StoryCategory[] = [
 ];
 
 export function createContributeSection(store: Store<AppState>): Component<AppState> {
-  const section = el('section', { className: 'section section--soft', id: 'aportar' });
+  const section = el('section', { className: 'page-view', id: 'compartir' });
 
-  const eyebrowEl = el('span', { className: 'section-eyebrow' });
-  const titleEl = el('h2', { className: 'section__title' });
-  const subtitleEl = el('p', { className: 'section__subtitle' });
+  const kickerEl = el('p', { className: 'page-head__kicker' });
+  const titleEl = el('h1', { className: 'page-head__title' });
+  const subtitleEl = el('p', { className: 'page-head__subtitle' });
 
-  const visualHeading = el('h3', { className: 'contribute-visual__title' });
-  const visualLead = el('p', { className: 'contribute-visual__lead' });
-  const visualCounter = el('span', { className: 'contribute-visual__counter' });
+  const visualHeading = el('h2', { className: 'journal-aside__title' });
+  const visualLead = el('p', { className: 'journal-aside__lead' });
 
-  const visualCard = el('aside', { className: 'contribute-visual' }, [
-    el('img', {
-      className: 'contribute-visual__img',
-      attrs: {
-        src: '/images/cultura-textil.jpg',
-        alt: 'Textiles andinos tradicionales de Ayacucho',
-        loading: 'lazy',
-      },
-    }),
-    el('div', { className: 'contribute-visual__scrim' }),
-    el('div', { className: 'contribute-visual__content' }, [
-      visualCounter,
-      visualHeading,
-      visualLead,
+  const aside = el('aside', { className: 'journal-aside' }, [
+    el('div', { className: 'journal-aside__frame' }, [
+      el('img', {
+        className: 'journal-aside__img',
+        attrs: {
+          src: '/images/cultura-textil.jpg',
+          alt: 'Textiles andinos tradicionales de Ayacucho',
+          loading: 'lazy',
+        },
+      }),
     ]),
+    visualHeading,
+    visualLead,
   ]);
 
   const authorLabel = el('label', { attrs: { for: 'input-author' } });
   const authorInput = el('input', {
     id: 'input-author',
-    className: 'field__input',
+    className: 'ed-input',
     attrs: { type: 'text', required: 'true' },
   });
-  const authorError = el('span', { className: 'field__error' });
+  const authorError = el('span', { className: 'ed-error' });
 
   const relationLabel = el('label', { attrs: { for: 'input-relation' } });
   const relationInput = el('input', {
     id: 'input-relation',
-    className: 'field__input',
+    className: 'ed-input',
     attrs: { type: 'text', required: 'true' },
   });
-  const relationError = el('span', { className: 'field__error' });
+  const relationError = el('span', { className: 'ed-error' });
 
   const categoryLabel = el('label', { attrs: { for: 'input-category' } });
-  const categorySelect = el('select', { id: 'input-category', className: 'field__input' });
+  const categorySelect = el('select', { id: 'input-category', className: 'ed-input' });
 
   const titleLabel = el('label', { attrs: { for: 'input-title' } });
   const titleInput = el('input', {
     id: 'input-title',
-    className: 'field__input',
+    className: 'ed-input',
     attrs: { type: 'text', required: 'true' },
   });
-  const titleError = el('span', { className: 'field__error' });
+  const titleError = el('span', { className: 'ed-error' });
 
   const quechuaLabel = el('label', { attrs: { for: 'input-quechua' } });
   const quechuaInput = el('input', {
     id: 'input-quechua',
-    className: 'field__input',
+    className: 'ed-input',
     attrs: { type: 'text' },
   });
 
   const bodyLabel = el('label', { attrs: { for: 'input-body' } });
   const bodyTextarea = el('textarea', {
     id: 'input-body',
-    className: 'field__input field__textarea',
+    className: 'ed-input ed-textarea',
     attrs: { rows: '4', required: 'true' },
   });
-  const bodyError = el('span', { className: 'field__error' });
+  const bodyError = el('span', { className: 'ed-error' });
 
   const submitButton = el('button', {
-    className: 'btn btn--primary',
+    className: 'ed-btn ed-btn--primary',
     attrs: { type: 'submit' },
   });
   const statusBanner = el('p', {
-    className: 'form-status',
+    className: 'ed-status',
     attrs: { role: 'status', 'aria-live': 'polite' },
   });
 
-  const form = el('form', { className: 'contribute-form', attrs: { novalidate: 'true' } }, [
-    el('div', { className: 'form-grid' }, [
-      el('div', { className: 'field' }, [authorLabel, authorInput, authorError]),
-      el('div', { className: 'field' }, [relationLabel, relationInput, relationError]),
-      el('div', { className: 'field' }, [categoryLabel, categorySelect]),
-      el('div', { className: 'field' }, [quechuaLabel, quechuaInput]),
+  const form = el('form', { className: 'journal-form', attrs: { novalidate: 'true' } }, [
+    el('div', { className: 'journal-form__grid' }, [
+      el('div', { className: 'ed-field' }, [authorLabel, authorInput, authorError]),
+      el('div', { className: 'ed-field' }, [relationLabel, relationInput, relationError]),
+      el('div', { className: 'ed-field' }, [categoryLabel, categorySelect]),
+      el('div', { className: 'ed-field' }, [quechuaLabel, quechuaInput]),
     ]),
-    el('div', { className: 'field' }, [titleLabel, titleInput, titleError]),
-    el('div', { className: 'field' }, [bodyLabel, bodyTextarea, bodyError]),
-    el('div', { className: 'form-actions' }, [submitButton, statusBanner]),
+    el('div', { className: 'ed-field' }, [titleLabel, titleInput, titleError]),
+    el('div', { className: 'ed-field' }, [bodyLabel, bodyTextarea, bodyError]),
+    el('div', { className: 'journal-form__actions' }, [submitButton, statusBanner]),
   ]);
 
-  const listHeading = el('h3', { className: 'subsection-title' });
+  const listHeading = el('h2', { className: 'journal-list-head__title' });
   const exportButton = el('button', {
-    className: 'btn btn--subtle',
+    className: 'ed-text-btn',
     attrs: { type: 'button' },
   });
   const clearButton = el('button', {
-    className: 'btn btn--danger-ghost',
+    className: 'ed-text-btn ed-text-btn--accent',
     attrs: { type: 'button' },
   });
-  const submissionsList = el('div', { className: 'stories-grid' });
+  const submissionsList = el('div', { className: 'journal-entries' });
 
-  const listHeader = el('div', { className: 'list-header' }, [
+  const listHeader = el('div', { className: 'journal-list-head' }, [
     listHeading,
-    el('div', { className: 'list-header__actions' }, [exportButton, clearButton]),
+    el('div', { className: 'journal-list-head__actions' }, [exportButton, clearButton]),
   ]);
 
-  const splitLayout = el('div', { className: 'contribute-split' }, [visualCard, form]);
-
   const container = el('div', { className: 'container' }, [
-    el('div', { className: 'section-head' }, [eyebrowEl, titleEl, subtitleEl]),
-    splitLayout,
+    el('header', { className: 'page-head' }, [
+      el('div', { className: 'page-head__main' }, [kickerEl, titleEl]),
+      subtitleEl,
+    ]),
+    el('div', { className: 'journal-spread' }, [aside, form]),
     listHeader,
     submissionsList,
   ]);
@@ -208,7 +206,7 @@ export function createContributeSection(store: Store<AppState>): Component<AppSt
     const { locale, communitySubmissions } = state;
 
     if (localeChanged) {
-      eyebrowEl.textContent = `05 · ${t(locale, 'navContribute')}`;
+      kickerEl.textContent = t(locale, 'navContribute');
       titleEl.textContent = t(locale, 'contributeTitle');
       subtitleEl.textContent = t(locale, 'contributeSubtitle');
       visualHeading.textContent = t(locale, 'contributeCardTitle');
@@ -221,7 +219,7 @@ export function createContributeSection(store: Store<AppState>): Component<AppSt
       relationInput.placeholder = t(locale, 'fieldRelationPlaceholder');
 
       categoryLabel.textContent = t(locale, 'fieldCategory');
-      const previousSelected = categorySelect.value || 'agua';
+      const previousSelected = categorySelect.value || 'fiestas';
       mountChildren(
         categorySelect,
         CATEGORIES.map((category) =>
@@ -250,39 +248,29 @@ export function createContributeSection(store: Store<AppState>): Component<AppSt
       renderValidation(locale);
     }
 
-    visualCounter.textContent = `${communitySubmissions.length} · ${t(locale, 'communityListTitle')}`;
     exportButton.disabled = communitySubmissions.length === 0;
     clearButton.disabled = communitySubmissions.length === 0;
 
     if (communitySubmissions.length === 0) {
       mountChildren(submissionsList, [
-        el('p', { className: 'empty-state', text: t(locale, 'communityListEmpty') }),
+        el('p', { className: 'ed-empty', text: t(locale, 'communityListEmpty') }),
       ]);
     } else {
       mountChildren(
         submissionsList,
         communitySubmissions.map((item) =>
-          el('article', { className: `story-card story-card--${item.category}` }, [
-            el('div', { className: 'card__meta-row' }, [
-              el('span', {
-                className: `badge badge--cat-${item.category}`,
-                text: pickText(STORY_CATEGORY_LABELS[item.category], locale),
-              }),
-              item.quechuaWord
-                ? el('span', { className: 'quechua-chip', text: item.quechuaWord })
-                : null,
+          el('article', { className: 'journal-entry' }, [
+            el('div', { className: 'journal-entry__meta' }, [
+              el('span', { text: pickText(STORY_CATEGORY_LABELS[item.category], locale) }),
+              item.quechuaWord ? el('span', { text: `· ${item.quechuaWord}` }) : null,
+              el('span', { text: formatShortDate(item.createdAtIso, locale) }),
             ]),
-            el('h4', { className: 'story-card__title', text: item.title }),
-            el('p', { className: 'story-card__body', text: item.body }),
-            el('div', { className: 'story-card__author' }, [
-              el('div', { className: 'story-card__author-info' }, [
-                el('strong', { text: `${item.authorName} · ${item.relation}` }),
-                el('span', {
-                  className: 'muted',
-                  text: formatShortDate(item.createdAtIso, locale),
-                }),
-              ]),
-            ]),
+            el('h3', { className: 'journal-entry__title', text: item.title }),
+            el('p', { className: 'journal-entry__body', text: item.body }),
+            el('p', {
+              className: 'journal-entry__author',
+              text: `${item.authorName} — ${item.relation}`,
+            }),
           ])
         )
       );

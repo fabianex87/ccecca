@@ -1,13 +1,24 @@
 import type { PaletteColors, ThemePreset } from '../types/domain';
 
 /**
- * 6 palette davvero diverse tra loro (nessuno sfondo ripetuto),
- * pensate per confrontare stili opposti prima di personalizzare i 5 colori.
+ * @description Elenco delle palette a 5 colori disponibili nel Theme Studio.
  */
+//Color Palette: #272643, #ffffff, #e3f6f5, #bae8e8, #2c698d
 export const THEME_PRESETS: readonly ThemePreset[] = [
   {
-    id: 'arena-terracota',
-    name: { es: 'Arena & Terracota', qu: 'Aqu & Puka Allpa' },
+    id: 'palette-1',
+    name: { es: 'Paleta 1', qu: 'Llimpi 1' },
+    colors: {
+      background: '#1C1613',
+      surface: '#2A211C',
+      text: '#F5ECE4',
+      primary: '#E5A93C',
+      secondary: '#E06D44',
+    },
+  },
+  {
+    id: 'palette-2',
+    name: { es: 'Paleta 2', qu: 'Llimpi 2' },
     colors: {
       background: '#F6EFE6',
       surface: '#E9DDD0',
@@ -17,8 +28,8 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
     },
   },
   {
-    id: 'studio-minimal',
-    name: { es: 'Blanco Estudio (Apple)', qu: 'Yuraq Chuya' },
+    id: 'palette-3',
+    name: { es: 'Paleta 3', qu: 'Llimpi 3' },
     colors: {
       background: '#F5F5F7',
       surface: '#FFFFFF',
@@ -28,8 +39,8 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
     },
   },
   {
-    id: 'midnight-royal',
-    name: { es: 'Azul Noche (Stripe)', qu: 'Tuta Anqas' },
+    id: 'palette-4',
+    name: { es: 'Paleta 4', qu: 'Llimpi 4' },
     colors: {
       background: '#0F172A',
       surface: '#1E293B',
@@ -39,8 +50,8 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
     },
   },
   {
-    id: 'sunset-coral',
-    name: { es: 'Atardecer & Burdeos', qu: 'Inti Yaykuy' },
+    id: 'palette-5',
+    name: { es: 'Paleta 5', qu: 'Llimpi 5' },
     colors: {
       background: '#FCEEE6',
       surface: '#FFFBF8',
@@ -50,8 +61,8 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
     },
   },
   {
-    id: 'nordic-mist',
-    name: { es: 'Bruma Nórdica', qu: 'Puyu Qasa' },
+    id: 'palette-6',
+    name: { es: 'Paleta 6', qu: 'Llimpi 6' },
     colors: {
       background: '#E8F0EE',
       surface: '#FFFFFF',
@@ -61,14 +72,14 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
     },
   },
   {
-    id: 'espresso-gold',
-    name: { es: 'Espresso & Oro', qu: 'Chumpi & Quri' },
+    id: 'palette-7',
+    name: { es: 'Paleta 7', qu: 'Llimpi 7' },
     colors: {
-      background: '#1C1613',
-      surface: '#2A211C',
-      text: '#F5ECE4',
-      primary: '#E5A93C',
-      secondary: '#E06D44',
+      background: '#272643',
+      surface: '#ffffff',
+      text: '#e3f6f5',
+      primary: '#bae8e8',
+      secondary: '#2c698d',
     },
   },
 ];

@@ -14,7 +14,7 @@ const EVENT_KINDS: readonly (EventKind | 'all')[] = [
 ];
 
 export function createCalendarSection(store: Store<AppState>): Component<AppState> {
-  const section = el('section', { className: 'section section--light', id: 'calendario' });
+  const section = el('section', { className: 'page-view', id: 'calendario' });
   let lastLocale: Locale | null = null;
   let lastEventKind: EventKind | 'all' | null = null;
 
@@ -31,7 +31,7 @@ export function createCalendarSection(store: Store<AppState>): Component<AppStat
         kind === 'all' ? t(locale, 'filterAll') : pickText(EVENT_KIND_LABELS[kind], locale);
       const isActive = selectedEventKind === kind;
       const btn = el('button', {
-        className: `filter-pill ${isActive ? 'is-active' : ''}`,
+        className: `ed-tab ${isActive ? 'is-active' : ''}`,
         attrs: { type: 'button', 'aria-pressed': String(isActive) },
         text: label,
       });
@@ -45,7 +45,7 @@ export function createCalendarSection(store: Store<AppState>): Component<AppStat
       (event) => selectedEventKind === 'all' || event.kind === selectedEventKind
     );
 
-    const timeline = filteredEvents.map((event) => {
+    const rows = filteredEvents.map((event) => {
       const monthNum = String(event.month).padStart(2, '0');
       const monthName = pickText(MONTH_LABELS[event.month], locale);
       const exactDateLabel =
@@ -53,40 +53,42 @@ export function createCalendarSection(store: Store<AppState>): Component<AppStat
           ? locale === 'es'
             ? `${event.day} de ${monthName.toLowerCase()}`
             : `${event.day} · ${monthName}`
-          : null;
+          : monthName;
 
-      return el('article', { className: 'timeline-item' }, [
-        el('div', { className: 'timeline-item__marker' }, [
-          el('span', { className: 'timeline-item__num', text: monthNum }),
-          el('span', { className: 'timeline-item__month', text: monthName }),
-        ]),
-        el('div', { className: 'timeline-item__card' }, [
-          el('div', { className: 'card__meta-row' }, [
-            exactDateLabel
-              ? el('span', { className: 'badge badge--cat-fiestas', text: exactDateLabel })
-              : null,
+      return el('article', { className: 'almanac-row' }, [
+        el('div', { className: 'almanac-row__date' }, [
+          el('span', { className: 'almanac-row__num', text: monthNum }),
+          el('div', { className: 'almanac-row__date-copy' }, [
+            el('strong', {
+              className: `almanac-row__exact ${event.day !== undefined ? 'is-featured' : ''}`,
+              text: exactDateLabel,
+            }),
             el('span', {
-              className: 'badge badge--water',
+              className: 'almanac-row__kind',
               text: pickText(EVENT_KIND_LABELS[event.kind], locale),
             }),
-            event.quechuaName
-              ? el('span', { className: 'quechua-chip', text: event.quechuaName })
-              : null,
           ]),
-          el('h3', { className: 'timeline-item__title', text: pickText(event.name, locale) }),
-          el('p', { className: 'timeline-item__desc', text: pickText(event.description, locale) }),
         ]),
+        el('div', { className: 'almanac-row__title-col' }, [
+          el('h2', { className: 'almanac-row__title', text: pickText(event.name, locale) }),
+          event.quechuaName
+            ? el('span', { className: 'almanac-row__quechua', text: event.quechuaName })
+            : null,
+        ]),
+        el('p', { className: 'almanac-row__desc', text: pickText(event.description, locale) }),
       ]);
     });
 
     const container = el('div', { className: 'container' }, [
-      el('div', { className: 'section-head' }, [
-        el('span', { className: 'section-eyebrow', text: `04 · ${t(locale, 'navCalendar')}` }),
-        el('h2', { className: 'section__title', text: t(locale, 'calendarTitle') }),
-        el('p', { className: 'section__subtitle', text: t(locale, 'calendarSubtitle') }),
+      el('header', { className: 'page-head' }, [
+        el('div', { className: 'page-head__main' }, [
+          el('p', { className: 'page-head__kicker', text: t(locale, 'navCalendar') }),
+          el('h1', { className: 'page-head__title', text: t(locale, 'calendarTitle') }),
+        ]),
+        el('p', { className: 'page-head__subtitle', text: t(locale, 'calendarSubtitle') }),
       ]),
-      el('div', { className: 'filter-row' }, filters),
-      el('div', { className: 'timeline' }, timeline),
+      el('div', { className: 'ed-toolbar' }, [el('div', { className: 'ed-tabs' }, filters)]),
+      el('div', { className: 'almanac-list' }, rows),
     ]);
 
     mountChildren(section, [container]);

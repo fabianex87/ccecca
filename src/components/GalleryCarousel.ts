@@ -9,32 +9,34 @@ import {
 import type { Store } from '../state/store';
 import type { AppState, Locale } from '../types/domain';
 import { el, mountChildren } from '../utils/dom';
-import { getCautionClassName } from '../utils/format';
 import type { Component } from './Header';
 
-const AUTOPLAY_INTERVAL_MS = 6000;
+const AUTOPLAY_INTERVAL_MS = 6500;
 
 export function createGalleryCarousel(store: Store<AppState>): Component<AppState> {
-  const section = el('section', { className: 'section section--light', id: 'territorio' });
+  const section = el('section', { className: 'page-view', id: 'lugares' });
 
-  const eyebrowEl = el('span', { className: 'section-eyebrow' });
-  const headingEl = el('h2', { className: 'section__title' });
-  const subtitleEl = el('p', { className: 'section__subtitle' });
+  const kickerEl = el('p', { className: 'page-head__kicker' });
+  const headingEl = el('h1', { className: 'page-head__title' });
+  const subtitleEl = el('p', { className: 'page-head__subtitle' });
 
-  const carouselCard = el('div', { className: 'carousel-showcase' });
+  const spread = el('div', { className: 'monograph-spread' });
   const stage = el('div', {
-    className: 'carousel-stage',
+    className: 'monograph-stage',
     attrs: { tabindex: '0', role: 'region', 'aria-roledescription': 'carousel' },
   });
-  const detailsPanel = el('div', { className: 'carousel-details' });
-  carouselCard.append(stage, detailsPanel);
+  const plate = el('div', { className: 'monograph-plate' });
+  spread.append(stage, plate);
 
-  const thumbsRow = el('div', { className: 'carousel-thumbs' });
+  const filmstrip = el('div', { className: 'filmstrip' });
 
   const container = el('div', { className: 'container' }, [
-    el('div', { className: 'section-head' }, [eyebrowEl, headingEl, subtitleEl]),
-    carouselCard,
-    thumbsRow,
+    el('header', { className: 'page-head' }, [
+      el('div', { className: 'page-head__main' }, [kickerEl, headingEl]),
+      subtitleEl,
+    ]),
+    spread,
+    filmstrip,
   ]);
   section.appendChild(container);
 
@@ -71,12 +73,12 @@ export function createGalleryCarousel(store: Store<AppState>): Component<AppStat
     }
   };
 
-  carouselCard.addEventListener('mouseenter', () => {
+  spread.addEventListener('mouseenter', () => {
     isHovered = true;
     syncTimer(false);
   });
 
-  carouselCard.addEventListener('mouseleave', () => {
+  spread.addEventListener('mouseleave', () => {
     isHovered = false;
     syncTimer(store.getState().isGalleryAutoPlaying);
   });
@@ -96,12 +98,19 @@ export function createGalleryCarousel(store: Store<AppState>): Component<AppStat
   let lastAutoPlaying: boolean | null = null;
 
   function update(state: AppState): void {
+    const isVisible = state.activePage === 'lugares';
+    if (!isVisible) {
+      syncTimer(false);
+      return;
+    }
+
     const changed =
       state.locale !== lastLocale ||
       state.activeGalleryIndex !== lastIndex ||
       state.isGalleryAutoPlaying !== lastAutoPlaying;
 
     if (!changed) {
+      syncTimer(state.isGalleryAutoPlaying);
       return;
     }
 
@@ -111,7 +120,7 @@ export function createGalleryCarousel(store: Store<AppState>): Component<AppStat
     const currentPlace = PLACES[safeIndex];
 
     if (state.locale !== lastLocale) {
-      eyebrowEl.textContent = `01 · ${t(locale, 'navTerritory')}`;
+      kickerEl.textContent = t(locale, 'brandSubtitle');
       headingEl.textContent = t(locale, 'territoryTitle');
       subtitleEl.textContent = t(locale, 'territorySubtitle');
     }
@@ -121,81 +130,58 @@ export function createGalleryCarousel(store: Store<AppState>): Component<AppStat
       const placeTitle = pickText(currentPlace.name, locale);
 
       const prevBtn = el('button', {
-        className: 'carousel-arrow carousel-arrow--prev',
+        className: 'monograph-nav__btn',
         attrs: { type: 'button', 'aria-label': t(locale, 'galleryPrev') },
-        text: '‹',
+        text: '←',
       });
       prevBtn.addEventListener('click', () => step(-1));
 
       const nextBtn = el('button', {
-        className: 'carousel-arrow carousel-arrow--next',
+        className: 'monograph-nav__btn',
         attrs: { type: 'button', 'aria-label': t(locale, 'galleryNext') },
-        text: '›',
+        text: '→',
       });
       nextBtn.addEventListener('click', () => step(1));
 
       const playPauseBtn = el('button', {
-        className: 'carousel-control-pill',
+        className: 'monograph-nav__toggle',
         attrs: { type: 'button', 'aria-pressed': String(isGalleryAutoPlaying) },
-        text: isGalleryAutoPlaying
-          ? `❚❚ ${t(locale, 'galleryPause')}`
-          : `▶ ${t(locale, 'galleryPlay')}`,
+        text: isGalleryAutoPlaying ? t(locale, 'galleryPause') : t(locale, 'galleryPlay'),
       });
       playPauseBtn.addEventListener('click', toggleAutoPlay);
 
       mountChildren(stage, [
         el('img', {
-          className: 'carousel-stage__img',
-          attrs: {
-            src: currentPlace.imageUrl,
-            alt: placeTitle,
-          },
+          className: 'monograph-stage__img',
+          attrs: { src: currentPlace.imageUrl, alt: placeTitle },
         }),
-        el('div', { className: 'carousel-stage__scrim' }),
-        el('div', { className: 'carousel-stage__top' }, [
-          el('div', { className: 'carousel-stage__badges' }, [
-            el('span', {
-              className: 'badge badge--glass',
-              text: pickText(PLACE_CATEGORY_LABELS[currentPlace.category], locale),
-            }),
-            el('span', {
-              className: `badge ${getCautionClassName(currentPlace.caution)}`,
-              text: `${t(locale, 'cautionLabel')}: ${pickText(CAUTION_LABELS[currentPlace.caution], locale)}`,
-            }),
-          ]),
-          el('div', { className: 'carousel-stage__top-right' }, [
-            el('span', { className: 'carousel-counter', text: counterText }),
-            playPauseBtn,
-          ]),
+        el('div', { className: 'monograph-nav' }, [
+          el('span', { className: 'monograph-nav__counter', text: counterText }),
+          el('div', { className: 'monograph-nav__controls' }, [playPauseBtn, prevBtn, nextBtn]),
         ]),
-        prevBtn,
-        nextBtn,
       ]);
 
-      mountChildren(detailsPanel, [
-        el('div', { className: 'carousel-details__main' }, [
-          el('div', { className: 'carousel-details__title-row' }, [
-            el('h3', { className: 'carousel-details__title', text: placeTitle }),
-            currentPlace.quechuaName
-              ? el('span', { className: 'quechua-chip', text: currentPlace.quechuaName })
-              : null,
-          ]),
-          el('p', {
-            className: 'carousel-details__desc',
-            text: pickText(currentPlace.description, locale),
-          }),
+      mountChildren(plate, [
+        el('div', { className: 'monograph-plate__eyebrow' }, [
+          el('span', { text: pickText(PLACE_CATEGORY_LABELS[currentPlace.category], locale) }),
+          currentPlace.quechuaName
+            ? el('span', { className: 'monograph-plate__quechua', text: `· ${currentPlace.quechuaName}` })
+            : null,
         ]),
-        el('div', { className: 'carousel-details__meta' }, [
-          el('div', { className: 'meta-pill' }, [
-            el('span', { className: 'meta-pill__label', text: t(locale, 'seasonLabel') }),
-            el('strong', { text: pickText(SEASON_LABELS[currentPlace.bestSeason], locale) }),
+        el('h2', { className: 'monograph-plate__title', text: placeTitle }),
+        el('p', { className: 'monograph-plate__desc', text: pickText(currentPlace.description, locale) }),
+        el('dl', { className: 'editorial-specs' }, [
+          el('div', { className: 'editorial-specs__row' }, [
+            el('dt', { text: t(locale, 'seasonLabel') }),
+            el('dd', { text: pickText(SEASON_LABELS[currentPlace.bestSeason], locale) }),
           ]),
-          el('div', { className: 'care-box' }, [
-            el('span', { className: 'care-box__label', text: t(locale, 'careNoteLabel') }),
-            el('p', {
-              className: 'care-box__text',
-              text: pickText(currentPlace.careNotes, locale),
-            }),
+          el('div', { className: 'editorial-specs__row' }, [
+            el('dt', { text: t(locale, 'cautionLabel') }),
+            el('dd', { text: pickText(CAUTION_LABELS[currentPlace.caution], locale) }),
+          ]),
+          el('div', { className: 'editorial-specs__row editorial-specs__row--stack' }, [
+            el('dt', { text: t(locale, 'careNoteLabel') }),
+            el('dd', { text: pickText(currentPlace.careNotes, locale) }),
           ]),
         ]),
       ]);
@@ -204,33 +190,28 @@ export function createGalleryCarousel(store: Store<AppState>): Component<AppStat
     const thumbs = PLACES.map((place, index) => {
       const isActive = index === safeIndex;
       const thumbTitle = pickText(place.name, locale);
-      const thumbBtn = el(
+      const btn = el(
         'button',
         {
-          className: `carousel-thumb ${isActive ? 'is-active' : ''}`,
-          attrs: {
-            type: 'button',
-            'aria-label': thumbTitle,
-            'aria-current': String(isActive),
-          },
+          className: `filmstrip__item ${isActive ? 'is-active' : ''}`,
+          attrs: { type: 'button', 'aria-current': String(isActive) },
         },
         [
-          el('img', {
-            className: 'carousel-thumb__img',
-            attrs: { src: place.imageUrl, alt: thumbTitle, loading: 'lazy' },
-          }),
-          el('span', { className: 'carousel-thumb__label', text: place.location }),
+          el('div', { className: 'filmstrip__frame' }, [
+            el('img', {
+              className: 'filmstrip__img',
+              attrs: { src: place.imageUrl, alt: thumbTitle, loading: 'lazy' },
+            }),
+          ]),
+          el('span', { className: 'filmstrip__caption', text: place.location }),
         ]
       );
-      thumbBtn.addEventListener('click', () => goTo(index));
-      return thumbBtn;
+      btn.addEventListener('click', () => goTo(index));
+      return btn;
     });
 
-    mountChildren(thumbsRow, thumbs);
-
-    if (state.isGalleryAutoPlaying !== lastAutoPlaying) {
-      syncTimer(isGalleryAutoPlaying);
-    }
+    mountChildren(filmstrip, thumbs);
+    syncTimer(isGalleryAutoPlaying);
 
     lastLocale = locale;
     lastIndex = activeGalleryIndex;

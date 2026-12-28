@@ -1,24 +1,32 @@
 import { t, type TranslationKey } from '../i18n/translations';
-import type { AppState, Locale } from '../types/domain';
+import type { Store } from '../state/store';
+import type { AppState, Locale, PageId } from '../types/domain';
 import { el, mountChildren } from '../utils/dom';
+import { navigateToPage } from '../utils/router';
 import type { Component } from './Header';
 
-interface HeroQuickLink {
-  readonly href: string;
-  readonly tagKey: TranslationKey;
-  readonly titleKey: TranslationKey;
+interface CoverChapter {
+  readonly num: string;
+  readonly pageId: PageId;
+  readonly labelKey: TranslationKey;
+  readonly descKey: TranslationKey;
 }
 
-const HERO_LINKS: readonly HeroQuickLink[] = [
-  { href: '#territorio', tagKey: 'navTerritory', titleKey: 'heroCardPlaces' },
-  { href: '#memoria', tagKey: 'navStories', titleKey: 'heroCardCustoms' },
-  { href: '#calendario', tagKey: 'navCalendar', titleKey: 'heroCardCalendar' },
-  { href: '#quechua', tagKey: 'navQuechua', titleKey: 'heroCardQuechua' },
+const COVER_CHAPTERS: readonly CoverChapter[] = [
+  { num: 'I', pageId: 'lugares', labelKey: 'navTerritory', descKey: 'heroCardPlaces' },
+  { num: 'II', pageId: 'costumbres', labelKey: 'navStories', descKey: 'heroCardCustoms' },
+  { num: 'III', pageId: 'calendario', labelKey: 'navCalendar', descKey: 'heroCardCalendar' },
+  { num: 'IV', pageId: 'quechua', labelKey: 'navQuechua', descKey: 'heroCardQuechua' },
 ];
 
-export function createHero(): Component<AppState> {
-  const section = el('section', { className: 'hero', id: 'top' });
+export function createHero(store: Store<AppState>): Component<AppState> {
+  const section = el('section', { className: 'cover-view', id: 'inicio' });
   let lastLocale: Locale | null = null;
+
+  const openPage = (pageId: PageId): void => {
+    navigateToPage({ pageId });
+    store.setState((prev) => ({ ...prev, activePage: pageId }));
+  };
 
   function update(state: AppState): void {
     if (state.locale === lastLocale) {
@@ -27,52 +35,61 @@ export function createHero(): Component<AppState> {
     lastLocale = state.locale;
     const { locale } = state;
 
-    const backdrop = el('div', { className: 'hero__media', attrs: { 'aria-hidden': 'true' } }, [
+    const primaryCta = el('a', {
+      className: 'ed-btn ed-btn--primary',
+      attrs: { href: '#costumbres' },
+      text: t(locale, 'heroPrimaryCta'),
+    });
+    primaryCta.addEventListener('click', (event: MouseEvent) => {
+      event.preventDefault();
+      openPage('costumbres');
+    });
+
+    const secondaryCta = el('a', {
+      className: 'ed-btn ed-btn--outline-light',
+      attrs: { href: '#calendario' },
+      text: t(locale, 'heroSecondaryCta'),
+    });
+    secondaryCta.addEventListener('click', (event: MouseEvent) => {
+      event.preventDefault();
+      openPage('calendario');
+    });
+
+    const chapterStrip = el(
+      'nav',
+      { className: 'cover-index', attrs: { 'aria-label': 'Capítulos' } },
+      COVER_CHAPTERS.map((chapter) => {
+        const link = el('a', { className: 'cover-index__item', attrs: { href: `#${chapter.pageId}` } }, [
+          el('span', { className: 'cover-index__meta' }, [
+            el('span', { className: 'cover-index__num', text: chapter.num }),
+            el('span', { className: 'cover-index__label', text: t(locale, chapter.labelKey) }),
+          ]),
+          el('span', { className: 'cover-index__desc', text: t(locale, chapter.descKey) }),
+        ]);
+        link.addEventListener('click', (event: MouseEvent) => {
+          event.preventDefault();
+          openPage(chapter.pageId);
+        });
+        return link;
+      })
+    );
+
+    const backdrop = el('div', { className: 'cover-view__media', attrs: { 'aria-hidden': 'true' } }, [
       el('img', {
-        className: 'hero__img',
-        attrs: {
-          src: '/images/hero-ccecca.jpg',
-          alt: '',
-          loading: 'eager',
-        },
+        className: 'cover-view__img',
+        attrs: { src: '/images/hero-ccecca.jpg', alt: '', loading: 'eager' },
       }),
-      el('div', { className: 'hero__scrim' }),
+      el('div', { className: 'cover-view__scrim' }),
     ]);
 
-    const content = el('div', { className: 'container hero__inner' }, [
-      el('div', { className: 'hero__copy' }, [
-        el('span', { className: 'hero__pill' }, [
-          el('span', { className: 'hero__pill-dot', attrs: { 'aria-hidden': 'true' } }),
-          t(locale, 'heroKicker'),
-        ]),
-        el('h1', { className: 'hero__title', text: t(locale, 'heroTitle') }),
-        el('p', { className: 'hero__lead', text: t(locale, 'heroLead') }),
-        el('div', { className: 'hero__actions' }, [
-          el('a', {
-            className: 'btn btn--primary btn--lg',
-            attrs: { href: '#memoria' },
-            text: t(locale, 'heroPrimaryCta'),
-          }),
-          el('a', {
-            className: 'btn btn--glass btn--lg',
-            attrs: { href: '#calendario' },
-            text: t(locale, 'heroSecondaryCta'),
-          }),
-        ]),
+    const content = el('div', { className: 'container cover-view__inner' }, [
+      el('div', { className: 'cover-view__copy' }, [
+        el('p', { className: 'cover-view__kicker', text: t(locale, 'heroKicker') }),
+        el('h1', { className: 'cover-view__title', text: t(locale, 'heroTitle') }),
+        el('p', { className: 'cover-view__lead', text: t(locale, 'heroLead') }),
+        el('div', { className: 'cover-view__actions' }, [primaryCta, secondaryCta]),
       ]),
-      el(
-        'nav',
-        { className: 'hero__links', attrs: { 'aria-label': 'Explorar secciones' } },
-        HERO_LINKS.map((item) =>
-          el('a', { className: 'hero-link', attrs: { href: item.href } }, [
-            el('span', { className: 'hero-link__tag', text: t(locale, item.tagKey) }),
-            el('span', { className: 'hero-link__row' }, [
-              el('strong', { className: 'hero-link__title', text: t(locale, item.titleKey) }),
-              el('span', { className: 'hero-link__arrow', attrs: { 'aria-hidden': 'true' }, text: '→' }),
-            ]),
-          ])
-        )
-      ),
+      chapterStrip,
     ]);
 
     mountChildren(section, [backdrop, content]);

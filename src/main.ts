@@ -10,8 +10,9 @@ import { createQuechuaGlossary } from './components/QuechuaGlossary';
 import { createStoriesSection } from './components/StoriesSection';
 import { createThemePanel } from './components/ThemePanel';
 import { createAppStore } from './state/store';
-import type { AppState, PaletteColors } from './types/domain';
+import type { AppState, PageId, PaletteColors } from './types/domain';
 import { el, requireElement } from './utils/dom';
+import { parsePageFromHash } from './utils/router';
 import { applyPaletteToDocument } from './utils/theme';
 
 function bootstrap(): void {
@@ -20,49 +21,48 @@ function bootstrap(): void {
 
   const header = createHeader(store);
   const themePanel = createThemePanel(store);
-  const hero = createHero();
-  const gallery = createGalleryCarousel(store);
-  const quechua = createQuechuaGlossary(store);
-  const stories = createStoriesSection(store);
-  const calendar = createCalendarSection(store);
-  const contribute = createContributeSection(store);
   const footer = createFooter();
 
-  const components: readonly Component<AppState>[] = [
-    header,
-    themePanel,
-    hero,
-    gallery,
-    quechua,
-    stories,
-    calendar,
-    contribute,
-    footer,
-  ];
+  const pages: Readonly<Record<PageId, Component<AppState>>> = {
+    inicio: createHero(store),
+    lugares: createGalleryCarousel(store),
+    costumbres: createStoriesSection(store),
+    calendario: createCalendarSection(store),
+    quechua: createQuechuaGlossary(store),
+    compartir: createContributeSection(store),
+  };
 
-  const main = el('main', {}, [
-    hero.element,
-    gallery.element,
-    quechua.element,
-    stories.element,
-    calendar.element,
-    contribute.element,
-  ]);
-
+  const main = el('main', { className: 'app-main' });
   root.replaceChildren(header.element, themePanel.element, main, footer.element);
 
   let appliedPalette: PaletteColors | null = null;
+  let mountedPage: PageId | null = null;
 
   const renderAll = (state: AppState): void => {
     document.documentElement.lang = state.locale;
+
     if (state.palette !== appliedPalette) {
       applyPaletteToDocument(state.palette);
       appliedPalette = state.palette;
     }
-    for (const component of components) {
-      component.update(state);
+
+    if (state.activePage !== mountedPage) {
+      main.replaceChildren(pages[state.activePage].element);
+      mountedPage = state.activePage;
     }
+
+    header.update(state);
+    themePanel.update(state);
+    pages[state.activePage].update(state);
+    footer.update(state);
   };
+
+  window.addEventListener('hashchange', () => {
+    const nextPage = parsePageFromHash({ rawHash: window.location.hash });
+    if (nextPage !== store.getState().activePage) {
+      store.setState((prev) => ({ ...prev, activePage: nextPage }));
+    }
+  });
 
   store.subscribe(renderAll);
   renderAll(store.getState());

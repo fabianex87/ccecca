@@ -1,5 +1,6 @@
 import type { AppState, CommunitySubmission, Locale, PaletteColors, StoryCategory } from '../types/domain';
-import { DEFAULT_PRESET, isPaletteColors } from '../utils/theme';
+import { parsePageFromHash } from '../utils/router';
+import { DEFAULT_PRESET, isPaletteColors, THEME_PRESETS } from '../utils/theme';
 
 const SUBMISSIONS_STORAGE_KEY = 'ccecca_viva_submissions_v1';
 const LOCALE_STORAGE_KEY = 'ccecca_viva_locale_v1';
@@ -109,11 +110,23 @@ function loadSavedTheme(): { palette: PaletteColors; activePresetId: string } {
     const parsed: unknown = JSON.parse(raw);
     if (typeof parsed === 'object' && parsed !== null) {
       const obj = parsed as Record<string, unknown>;
-      if (isPaletteColors(obj['palette']) && typeof obj['activePresetId'] === 'string') {
-        return {
-          palette: obj['palette'],
-          activePresetId: obj['activePresetId'],
-        };
+      const savedPresetId = obj['activePresetId'];
+
+      if (typeof savedPresetId === 'string') {
+        if (savedPresetId === 'custom' && isPaletteColors(obj['palette'])) {
+          return {
+            palette: obj['palette'],
+            activePresetId: savedPresetId,
+          };
+        }
+
+        const freshPreset = THEME_PRESETS.find((p) => p.id === savedPresetId);
+        if (freshPreset) {
+          return {
+            palette: freshPreset.colors,
+            activePresetId: freshPreset.id,
+          };
+        }
       }
     }
   } catch {
@@ -127,6 +140,7 @@ export function createAppStore(): Store<AppState> {
 
   const store = new Store<AppState>({
     locale: loadSavedLocale(),
+    activePage: parsePageFromHash({ rawHash: window.location.hash }),
     palette: savedTheme.palette,
     activePresetId: savedTheme.activePresetId,
     isThemePanelOpen: false,

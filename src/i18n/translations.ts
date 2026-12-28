@@ -11,8 +11,9 @@ import type {
 
 const esTranslations = {
   brandName: 'Ccecca',
-  brandSubtitle: 'Valle del Sondondo · Lucanas · Ayacucho, Perú',
-  navTerritory: 'Lugares emblemáticos',
+  brandSubtitle: 'Valle del Sondondo · Ayacucho',
+  navHome: 'Inicio',
+  navTerritory: 'Lugares',
   navQuechua: 'Quechua',
   navStories: 'Costumbres',
   navCalendar: 'Calendario',
@@ -118,9 +119,10 @@ export type TranslationKey = keyof typeof esTranslations;
  * Puoi perfezionare liberamente qualsiasi frase locale insieme agli anziani di Ccecca.
  */
 const quTranslations: Record<TranslationKey, string> = {
-  brandName: 'Kawsachkaq Ccecca',
-  brandSubtitle: 'Sondondo Qichwa · Lucanas · Ayakuchu, Piruw',
-  navTerritory: 'Llaqta Chiqankuna',
+  brandName: 'Ccecca',
+  brandSubtitle: 'Sondondo Qichwa · Ayakuchu',
+  navHome: 'Qallariy',
+  navTerritory: 'Chiqankuna',
   navQuechua: 'Runasimi',
   navStories: 'Kawsayninchik',
   navCalendar: 'Wata Raymikuna',
