@@ -9,11 +9,11 @@ import { createHero } from './components/Hero';
 import { createQuechuaGlossary } from './components/QuechuaGlossary';
 import { createStoriesSection } from './components/StoriesSection';
 import { createThemePanel } from './components/ThemePanel';
+import { PaletteSwapperTool } from 'palette-swapper';
 import {
   ENABLE_PALETTE_SWAPPER_TOOL,
   ENABLE_THEME_PANEL_TOOL,
-} from './devtools/paletteSwapper/config';
-import { PaletteSwapperTool } from './devtools/paletteSwapper/PaletteSwapperTool';
+} from './config/devtools';
 import { createAppStore } from './state/store';
 import type { AppState, PageId, PaletteColors } from './types/domain';
 import { el, requireElement } from './utils/dom';
@@ -78,8 +78,31 @@ function bootstrap(): void {
   renderAll(store.getState());
 
   if (ENABLE_PALETTE_SWAPPER_TOOL) {
-    const paletteSwapper = new PaletteSwapperTool({ store });
+    void import('palette-swapper/style.css');
+    const paletteSwapper = new PaletteSwapperTool<PaletteColors>({
+      enabled: ENABLE_PALETTE_SWAPPER_TOOL,
+      initialPalette: store.getState().palette,
+      labels: {
+        background: 'BG',
+        surface: 'Card',
+        text: 'Text',
+        primary: 'Acc 1',
+        secondary: 'Acc 2',
+      },
+      onChange: (nextPalette) => {
+        store.setState((prev) => ({
+          ...prev,
+          activePresetId: 'custom',
+          palette: nextPalette,
+        }));
+      },
+    });
+
     paletteSwapper.mount();
+
+    store.subscribe((state) => {
+      paletteSwapper.setPalette({ palette: state.palette });
+    });
   }
 }
 

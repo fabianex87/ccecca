@@ -1,4 +1,4 @@
-import { ENABLE_THEME_PANEL_TOOL } from '../devtools/paletteSwapper/config';
+import { ENABLE_THEME_PANEL_TOOL } from '../config/devtools';
 import type { AppState, CommunitySubmission, Locale, PaletteColors, StoryCategory } from '../types/domain';
 import { parsePageFromHash } from '../utils/router';
 import { DEFAULT_PRESET, isPaletteColors, THEME_PRESETS } from '../utils/theme';

@@ -1,4 +1,4 @@
-import { ENABLE_THEME_PANEL_TOOL } from '../devtools/paletteSwapper/config';
+import { ENABLE_THEME_PANEL_TOOL } from '../config/devtools';
 import { t, type TranslationKey } from '../i18n/translations';
 import type { Store } from '../state/store';
 import type { AppState, Locale, PageId } from '../types/domain';
